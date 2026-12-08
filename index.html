@@ -3,145 +3,234 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WebSales — Websites Built to Sell | Jay Lopez, JaysMoneyGuides</title>
-<meta name="description" content="WebSales by Jay Lopez: landing pages, business websites, online stores and full-stack web apps, built with Next.js, Node.js and Postgres. Flat $100 landing page, real package prices, and a price in writing before any work starts.">
+<title>Website Designer for Small Businesses | Landing Page Design, Shopify &amp; Next.js Websites — WebSales by Jay Lopez</title>
+<meta name="description" content="Jay Lopez designs websites that sell for small businesses: landing page design, Shopify websites, and fast Next.js websites. Flat $100 landing page, real package prices in writing — no surprises.">
+<meta name="keywords" content="website designer for small businesses, landing page design, Next.js developer, Shopify website, website that sells, small business website design">
+<meta name="author" content="Jay Lopez">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://websales-chi.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WebSales by Jay Lopez">
+<meta property="og:title" content="Website Designer for Small Businesses — WebSales by Jay Lopez">
+<meta property="og:description" content="Landing pages, Shopify stores, and fast Next.js websites for small businesses. Flat $100 landing page, real prices in writing.">
+<meta property="og:url" content="https://websales-chi.vercel.app/">
+<meta property="og:image" content="https://websales-chi.vercel.app/assets/jay-lopez-portrait.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Website Designer for Small Businesses — WebSales by Jay Lopez">
+<meta name="twitter:description" content="Landing page design, Shopify websites, and Next.js websites that sell. Flat $100 landing page.">
+<meta name="twitter:image" content="https://websales-chi.vercel.app/assets/jay-lopez-portrait.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101827'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' fill='%233478F6' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Jay Lopez",
+  "url": "https://websales-chi.vercel.app/",
+  "email": "jaysmoneyguides@zohomail.com",
+  "telephone": "818-919-6631",
+  "description": "Website designer for small businesses: landing page design, Shopify websites, and fast Next.js websites that sell.",
+  "image": "https://websales-chi.vercel.app/assets/jay-lopez-portrait.webp",
+  "priceRange": "$100 - $1,200",
+  "sameAs": [
+    "https://www.jaysmoneyguides.com",
+    "https://www.fiverr.com/magicfind"
+  ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
 <style>
   :root{
-    --navy:#101827; --charcoal:#172033; --ink:#1c2735; --body:#F6F8FB; --line:#E9EEF4;
-    --blue:#3478F6; --blue-dark:#2563d8; --teal:#18A999; --gray:#64748B; --white:#ffffff;
+    --navy:#101827; --navy-2:#0b1220; --charcoal:#172033; --ink:#1c2735; --body:#F6F8FB; --line:#E9EEF4;
+    --blue:#3478F6; --blue-dark:#2563d8; --teal:#18A999; --teal-dark:#12897c; --gray:#64748B; --white:#ffffff;
+    --grad:linear-gradient(92deg,var(--blue),var(--teal));
+    --shadow-sm:0 2px 10px rgba(16,24,39,.05);
+    --shadow-lg:0 18px 40px rgba(16,24,39,.13);
+    --ease:cubic-bezier(.22,.68,.32,1);
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:var(--body);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+  body{font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:var(--body);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
+  img{max-width:100%;height:auto;display:block}
   a{color:var(--blue);text-decoration:none}
   a:hover{text-decoration:underline}
   .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  section[id],div[id]{scroll-margin-top:86px}
 
   /* Header */
-  header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:50}
-  .header-in{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
-  .brand{font-size:1.35rem;font-weight:800;letter-spacing:-.02em;color:#fff}
-  .brand span{color:var(--blue)}
-  .brand small{display:block;font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#9fb2cc}
+  header{background:rgba(16,24,39,.96);backdrop-filter:blur(8px);color:#fff;position:sticky;top:0;z-index:50;transition:box-shadow .3s ease}
+  header.scrolled{box-shadow:0 8px 28px rgba(5,10,20,.35)}
+  .header-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px}
+  .brand{font-size:1.35rem;font-weight:800;letter-spacing:-.02em;color:#fff;line-height:1.15}
+  .brand span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .brand small{display:block;font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#9fb2cc}
   .brand:hover{text-decoration:none}
-  nav.main-nav{display:flex;gap:28px;align-items:center}
-  nav.main-nav a{color:#dbe5f3;font-weight:600;font-size:.95rem}
-  nav.main-nav a:hover{color:#fff;text-decoration:none}
-  .btn{display:inline-block;background:var(--blue);color:#fff;font-weight:700;padding:13px 26px;border-radius:10px;font-size:1rem;transition:background .15s ease, transform .15s ease}
-  .btn:hover{background:var(--blue-dark);text-decoration:none;transform:translateY(-1px)}
-  .btn.small{padding:10px 20px;font-size:.92rem}
+  nav.main-nav{display:flex;gap:6px;align-items:center}
+  nav.main-nav a{color:#dbe5f3;font-weight:600;font-size:.95rem;padding:10px 12px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center;transition:color .2s ease,background .2s ease}
+  nav.main-nav a:hover{color:#fff;background:rgba(255,255,255,.07);text-decoration:none}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;background:var(--blue);color:#fff;font-weight:700;padding:12px 26px;border-radius:10px;font-size:1rem;transition:background .2s ease,transform .2s ease,box-shadow .2s ease}
+  .btn:hover{background:var(--blue-dark);text-decoration:none;transform:translateY(-2px);box-shadow:0 10px 22px rgba(52,120,246,.35)}
+  .btn.small{min-height:44px;padding:9px 20px;font-size:.92rem}
   .btn.ghost{background:transparent;border:2px solid var(--blue);color:var(--blue)}
-  .btn.ghost:hover{background:var(--blue);color:#fff}
+  .btn.ghost:hover{background:var(--blue);color:#fff;box-shadow:0 10px 22px rgba(52,120,246,.28)}
+  .btn.ghost.light{border-color:#c8d6ea;color:#fff}
+  .btn.ghost.light:hover{background:rgba(255,255,255,.12);box-shadow:none}
   .btn.teal{background:var(--teal)}
-  .btn.teal:hover{background:#12897c}
+  .btn.teal:hover{background:var(--teal-dark);box-shadow:0 10px 22px rgba(24,169,153,.35)}
 
   /* Hero */
-  .hero{background:linear-gradient(160deg,var(--navy) 0%,var(--charcoal) 100%);color:#fff;padding:72px 0 84px}
-  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+  .hero{position:relative;overflow:hidden;color:#fff;padding:76px 0 88px;background:linear-gradient(150deg,var(--navy) 0%,var(--charcoal) 45%,var(--navy-2) 100%);background-size:220% 220%;animation:heroShift 16s ease-in-out infinite alternate}
+  @keyframes heroShift{from{background-position:0% 40%}to{background-position:90% 60%}}
+  .hero .orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;pointer-events:none}
+  .hero .orb.blue{width:420px;height:420px;background:#2563d8;top:-140px;right:-80px}
+  .hero .orb.teal{width:320px;height:320px;background:#0f766e;bottom:-160px;left:-60px}
+  .hero-grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;z-index:1}
   .hero .kicker{color:var(--teal);font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:.8rem;margin-bottom:18px}
-  .hero h1{font-size:2.9rem;line-height:1.12;font-weight:800;letter-spacing:-.02em;margin-bottom:20px}
-  .hero h1 .accent{color:var(--blue)}
-  .hero p.lede{font-size:1.18rem;color:#c8d6ea;max-width:34rem;margin-bottom:30px}
+  .hero h1{font-size:clamp(2.1rem,5.6vw,2.95rem);line-height:1.12;font-weight:800;letter-spacing:-.02em;margin-bottom:20px}
+  .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.lede{font-size:clamp(1.05rem,2.4vw,1.18rem);color:#c8d6ea;max-width:34rem;margin-bottom:30px}
   .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:26px}
   .hero .micro{color:#8fa5c4;font-size:.92rem}
-  .hero-photo{display:flex;justify-content:center}
-  .hero-photo img{width:100%;max-width:380px;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.12)}
+  .hero-photo{display:flex;justify-content:center;will-change:transform}
+  .hero-photo .frame{position:relative}
+  .hero-photo .frame::before{content:"";position:absolute;inset:-14px;border-radius:26px;background:var(--grad);opacity:.35;filter:blur(24px);z-index:-1}
+  .hero-photo img{width:100%;max-width:380px;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.14)}
+  .js .hero .fade-item{opacity:0;animation:riseIn .8s var(--ease) forwards;animation-delay:var(--d,0s)}
+  @keyframes riseIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+  /* Scroll reveal */
+  .js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s var(--ease);transition-delay:var(--d,0s)}
+  .js .reveal.in{opacity:1;transform:none}
 
   /* Sections */
   section{padding:76px 0}
   .section-head{max-width:44rem;margin-bottom:44px}
   .section-head .kicker{color:var(--teal);font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:.78rem;margin-bottom:12px}
-  .section-head h2{font-size:2rem;font-weight:800;letter-spacing:-.02em;color:var(--navy);margin-bottom:12px}
+  .section-head h2{font-size:clamp(1.65rem,4.4vw,2.05rem);font-weight:800;letter-spacing:-.02em;color:var(--navy);margin-bottom:12px}
   .section-head p{color:var(--gray);font-size:1.05rem}
   .alt{background:var(--white)}
 
   .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px;box-shadow:0 2px 10px rgba(16,24,39,.04)}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px;box-shadow:var(--shadow-sm);transition:transform .3s var(--ease),box-shadow .3s ease}
+  .card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
   .alt .card{background:var(--body)}
   .card h3{font-size:1.12rem;font-weight:800;color:var(--navy);margin-bottom:10px}
   .card p{color:var(--gray);font-size:.97rem}
-  .card .tag{display:inline-block;background:rgba(24,169,153,.12);color:#0e7c70;font-weight:700;font-size:.75rem;padding:4px 10px;border-radius:999px;margin-bottom:14px;letter-spacing:.04em}
+  .stack-strip{margin-top:22px;background:var(--navy);color:#dbe5f3;border-radius:14px;padding:20px 26px;font-size:.98rem;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .stack-strip strong{color:#fff}
+  .stack-strip .dot{color:var(--teal);font-weight:800}
 
-  .stack{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:22px}
-  .stack .card{border-top:4px solid var(--blue)}
-
-  /* Pricing */
-  .price-hero{background:var(--navy);color:#fff;border-radius:18px;padding:40px;display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center;margin-bottom:26px}
-  .price-hero h3{font-size:1.6rem;font-weight:800;margin-bottom:10px}
-  .price-hero p{color:#c8d6ea;max-width:36rem}
-  .price-hero .amount{font-size:3rem;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
-  .price-hero .amount small{display:block;font-size:.85rem;font-weight:600;color:#8fa5c4;letter-spacing:.08em;text-transform:uppercase;text-align:right}
-  .price-hero .cta-cell{text-align:right}
-  .price-hero .cta-cell .btn{margin-top:14px}
+  /* Pricing cards */
+  .featured{position:relative;display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center;color:var(--ink);border-radius:18px;padding:42px 40px;margin-bottom:26px;background:linear-gradient(#ffffff,#ffffff) padding-box,var(--grad) border-box;border:2px solid transparent;box-shadow:0 16px 44px rgba(52,120,246,.18);overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s ease}
+  .featured:hover{transform:translateY(-4px);box-shadow:0 24px 54px rgba(52,120,246,.28)}
+  .featured::after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(105deg,transparent,rgba(52,120,246,.10),transparent);transform:skewX(-18deg);transition:left .7s ease;pointer-events:none}
+  .featured:hover::after{left:120%}
+  .featured .badge{position:absolute;top:18px;right:18px;background:var(--grad);color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+  .featured h3{font-size:1.55rem;font-weight:800;color:var(--navy);margin-bottom:10px}
+  .featured p{color:var(--gray);max-width:36rem}
+  .featured .amount{font-size:clamp(2.4rem,6vw,3rem);font-weight:800;letter-spacing:-.02em;color:var(--navy);white-space:nowrap;line-height:1}
+  .featured .amount small{display:block;font-size:.82rem;font-weight:700;color:var(--gray);letter-spacing:.08em;text-transform:uppercase;text-align:right;margin-top:6px}
+  .featured .cta-cell{text-align:right}
+  .featured .cta-cell .btn{margin-top:16px}
   .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-  .tier{background:#fff;border:1px solid var(--line);border-radius:14px;padding:30px;display:flex;flex-direction:column}
+  .tier{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:30px;display:flex;flex-direction:column;box-shadow:var(--shadow-sm);transition:transform .3s var(--ease),box-shadow .3s ease,border-color .3s ease;overflow:hidden}
+  .tier::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--grad);opacity:0;transition:opacity .3s ease}
+  .tier:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:#cdd9ea}
+  .tier:hover::before{opacity:1}
   .tier h3{font-size:1.15rem;font-weight:800;color:var(--navy);margin-bottom:6px}
-  .tier .prices{font-size:1.7rem;font-weight:800;color:var(--blue);margin-bottom:12px}
+  .tier .prices{font-size:1.65rem;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:12px}
   .tier p{color:var(--gray);font-size:.96rem;flex:1}
   .tier .btn{margin-top:20px;text-align:center}
   .price-note{margin-top:22px;color:var(--gray);font-size:.95rem;text-align:center}
 
-  /* Steps */
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-  .step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:30px}
-  .alt .step{background:var(--body)}
-  .step .num{width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;font-size:1.15rem;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
-  .step h3{font-size:1.1rem;font-weight:800;color:var(--navy);margin-bottom:8px}
-  .step p{color:var(--gray);font-size:.96rem}
-
   /* Builds */
   .builds{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-  .build{display:block;background:var(--charcoal);color:#fff;border-radius:14px;padding:28px}
-  .build:hover{text-decoration:none;background:#1e2c47}
+  .build{display:block;background:var(--charcoal);color:#fff;border-radius:14px;padding:28px;transition:transform .3s var(--ease),box-shadow .3s ease,background .3s ease}
+  .build:hover{text-decoration:none;background:#1e2c47;transform:translateY(-5px);box-shadow:0 18px 38px rgba(16,24,39,.3)}
   .build h3{font-size:1.1rem;font-weight:800;margin-bottom:8px}
   .build p{color:#aebdd4;font-size:.94rem;margin-bottom:14px}
   .build .go{color:var(--teal);font-weight:700;font-size:.92rem}
 
+  /* Fiverr */
+  .fiverr{background:linear-gradient(150deg,var(--navy),var(--charcoal));color:#fff}
+  .fiverr .section-head h2{color:#fff}
+  .fiverr .section-head p{color:#c8d6ea}
+  .gigs{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-bottom:34px}
+  .gig{display:block;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);border-radius:14px;padding:26px;color:#fff;transition:transform .3s var(--ease),background .3s ease,box-shadow .3s ease}
+  .gig:hover{text-decoration:none;background:rgba(255,255,255,.09);transform:translateY(-5px);box-shadow:0 16px 34px rgba(0,0,0,.35)}
+  .gig h3{font-size:1.08rem;font-weight:800;margin-bottom:6px}
+  .gig .gig-prices{font-weight:800;font-size:1.25rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:8px}
+  .gig p{color:#aebdd4;font-size:.94rem;margin-bottom:12px}
+  .gig .go{color:var(--teal);font-weight:700;font-size:.92rem}
+  .fiverr-cta{text-align:center}
+  .fiverr-cta p{color:#8fa5c4;font-size:.95rem;margin-top:14px}
+
+  /* Steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:30px;box-shadow:var(--shadow-sm);transition:transform .3s var(--ease),box-shadow .3s ease}
+  .step:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
+  .alt .step{background:var(--body)}
+  .step .num{width:44px;height:44px;border-radius:50%;background:var(--grad);color:#fff;font-weight:800;font-size:1.15rem;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+  .step h3{font-size:1.1rem;font-weight:800;color:var(--navy);margin-bottom:8px}
+  .step p{color:var(--gray);font-size:.96rem}
+
   /* About */
   .about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center}
   .about-grid img{width:100%;max-width:340px;border-radius:18px;box-shadow:0 16px 40px rgba(16,24,39,.18)}
-  .about-grid h2{font-size:2rem;font-weight:800;letter-spacing:-.02em;color:var(--navy);margin-bottom:16px}
+  .about-grid h2{font-size:clamp(1.65rem,4.4vw,2.05rem);font-weight:800;letter-spacing:-.02em;color:var(--navy);margin-bottom:16px}
   .about-grid p{color:var(--gray);font-size:1.03rem;margin-bottom:14px}
 
   /* Contact */
-  .contact-band{background:linear-gradient(160deg,var(--navy),var(--charcoal));color:#fff;border-radius:18px;padding:52px 40px;text-align:center}
-  .contact-band h2{font-size:2rem;font-weight:800;margin-bottom:14px}
+  .contact-band{background:linear-gradient(150deg,var(--navy),var(--charcoal));color:#fff;border-radius:18px;padding:52px 40px;text-align:center}
+  .contact-band h2{font-size:clamp(1.65rem,4.4vw,2.05rem);font-weight:800;margin-bottom:14px}
   .contact-band p{color:#c8d6ea;max-width:38rem;margin:0 auto 30px}
   .contact-options{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
 
-  footer{background:var(--navy);color:#8fa5c4;padding:36px 0;font-size:.92rem}
-  .footer-in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+  footer{background:var(--navy-2);color:#8fa5c4;padding:38px 0;font-size:.92rem}
+  .footer-in{display:flex;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;align-items:center}
   footer a{color:#c8d6ea}
+  .footer-links{display:flex;gap:8px 22px;flex-wrap:wrap}
+  .footer-links a{padding:6px 0;display:inline-flex;align-items:center;min-height:44px}
+  .contact-options .btn{max-width:100%;white-space:normal;text-align:center}
 
   @media (max-width:900px){
     .hero-grid,.about-grid{grid-template-columns:1fr}
     .hero{padding:52px 0 60px}
-    .hero h1{font-size:2.2rem}
     .hero-photo{order:-1}
-    .hero-photo img{max-width:280px}
-    .cards,.stack,.tiers,.steps,.builds{grid-template-columns:1fr}
-    .price-hero{grid-template-columns:1fr;text-align:left}
-    .price-hero .amount small,.price-hero .cta-cell{text-align:left}
+    .hero-photo img{max-width:270px}
+    .cards,.tiers,.steps,.builds{grid-template-columns:1fr}
+    .gigs{grid-template-columns:1fr}
+    .featured{grid-template-columns:1fr;padding:36px 26px}
+    .featured .amount small,.featured .cta-cell{text-align:left}
+    .featured .badge{position:static;display:inline-block;margin-bottom:16px}
     nav.main-nav a:not(.btn){display:none}
     section{padding:56px 0}
     .contact-band{padding:40px 24px}
+    .about-grid img{margin:0 auto}
+    .stack-strip{padding:18px 20px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+    .js .reveal,.js .hero .fade-item{opacity:1 !important;transform:none !important}
+    .hero{animation:none}
   }
 </style>
 </head>
 <body>
 
-<header>
+<header id="site-header">
   <div class="wrap header-in">
     <a class="brand" href="#top">Web<span>Sales</span><small>by Jay Lopez · JaysMoneyGuides</small></a>
-    <nav class="main-nav">
+    <nav class="main-nav" aria-label="Main">
       <a href="#services">Services</a>
       <a href="#pricing">Pricing</a>
+      <a href="#fiverr">Fiverr</a>
       <a href="#how">How it works</a>
       <a href="#about">About</a>
+      <a href="https://www.jaysmoneyguides.com">JaysMoneyGuides</a>
       <a class="btn small" href="#contact">Start a project</a>
     </nav>
   </div>
@@ -151,19 +240,23 @@
 
   <!-- HERO -->
   <div class="hero">
+    <span class="orb blue" aria-hidden="true"></span>
+    <span class="orb teal" aria-hidden="true"></span>
     <div class="wrap hero-grid">
       <div>
-        <p class="kicker">Web design &amp; development</p>
-        <h1>Your business deserves a website that <span class="accent">actually sells.</span></h1>
-        <p class="lede">I'm Jay Lopez. I build landing pages, business websites, online stores and full web apps for small businesses — with the price in writing before any work starts. No agency runaround, no surprise bills.</p>
-        <div class="hero-ctas">
+        <p class="kicker fade-item" style="--d:.05s">Website designer for small businesses</p>
+        <h1 class="fade-item" style="--d:.15s">Your business deserves a website that <span class="grad-text">actually sells.</span></h1>
+        <p class="lede fade-item" style="--d:.25s">I'm Jay Lopez. I build landing pages, Shopify stores, and fast Next.js websites — with the price in writing before any work starts.</p>
+        <div class="hero-ctas fade-item" style="--d:.35s">
           <a class="btn" href="https://buy.stripe.com/fZu8wPadK67g1zk77a8N202">Get the $100 landing page</a>
-          <a class="btn ghost" style="border-color:#c8d6ea;color:#fff" href="#pricing">See packages &amp; prices</a>
+          <a class="btn ghost light" href="#pricing">See packages &amp; prices</a>
         </div>
-        <p class="micro">Checking me out after one of my posts? Good — that's exactly what this page is for. Everything below is the real offer, with real prices.</p>
+        <p class="micro fade-item" style="--d:.45s">Flat prices. No agency runaround. No surprise bills.</p>
       </div>
-      <div class="hero-photo">
-        <img src="assets/jay-lopez-portrait.webp" alt="Jay Lopez, web developer and founder of JaysMoneyGuides" width="380" height="570">
+      <div class="hero-photo fade-item" style="--d:.3s" id="hero-photo">
+        <div class="frame">
+          <img src="assets/jay-lopez-portrait.webp" alt="Jay Lopez, website designer for small businesses, face-forward portrait in an office" width="380" height="570">
+        </div>
       </div>
     </div>
   </div>
@@ -171,51 +264,39 @@
   <!-- SERVICES -->
   <section id="services">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head reveal">
         <p class="kicker">Services</p>
-        <h2>High End Website Services, built full stack</h2>
-        <p>From a single landing page to a complete web application — design, front end, back end and database, planned and built as one system and handed over in your name.</p>
+        <h2>Website design services for small businesses</h2>
+        <p>One page or a full web app — designed, built, and handed over in your name.</p>
       </div>
       <div class="cards">
-        <article class="card">
-          <h3>Landing pages</h3>
-          <p>One page, one job: turn visitors into signups, calls, or sales. Built around your offer, fast on phones, ready to share.</p>
+        <article class="card reveal">
+          <h3>Landing page design</h3>
+          <p>One page, one goal: signups, calls, or sales. Fast on phones, ready to share.</p>
         </article>
-        <article class="card">
+        <article class="card reveal" style="--d:.08s">
           <h3>Small-business websites</h3>
-          <p>The pages a real business needs — home, services, about, contact — clean, credible, and easy for customers to use.</p>
+          <p>Home, services, about, contact. Clean, credible, easy to update.</p>
         </article>
-        <article class="card">
+        <article class="card reveal" style="--d:.16s">
           <h3>Shopify &amp; WooCommerce stores</h3>
-          <p>Online stores set up to actually sell: products, checkout, and the basics configured so you can take orders.</p>
+          <p>Products and checkout set up properly, so you can start taking orders.</p>
         </article>
-        <article class="card">
-          <h3>Fast Next.js sites</h3>
-          <p>Modern sites on the same stack my own websites run on — quick loads, clean structure, built to grow with you.</p>
+        <article class="card reveal">
+          <h3>Fast Next.js websites</h3>
+          <p>Modern, quick-loading sites — the same stack my own websites run on.</p>
         </article>
-        <article class="card">
-          <span class="tag">Full Stack Services</span>
-          <h3>Complete web applications</h3>
-          <p>The pages your visitors see, the server logic behind them, and the database underneath — planned and built as one system. Accounts, dashboards, payments, data: covered.</p>
+        <article class="card reveal" style="--d:.08s">
+          <h3>Full web applications</h3>
+          <p>Accounts, dashboards, payments, databases — planned and built as one system.</p>
         </article>
-        <article class="card">
-          <h3>SaaS websites &amp; landing pages</h3>
-          <p>Marketing sites and landing pages for software products, designed to turn visitors into signups.</p>
+        <article class="card reveal" style="--d:.16s">
+          <h3>SaaS landing pages</h3>
+          <p>Marketing pages for software products, built to turn visitors into signups.</p>
         </article>
       </div>
-      <div class="stack">
-        <article class="card">
-          <h3>Next.js — the front end</h3>
-          <p>Fast, modern pages and interfaces your visitors actually use — the same framework my own sites run on.</p>
-        </article>
-        <article class="card">
-          <h3>Node.js — the back end</h3>
-          <p>The server logic, APIs and integrations behind the pages — the part that makes a site actually do things.</p>
-        </article>
-        <article class="card">
-          <h3>Postgres — the database</h3>
-          <p>Structured, reliable storage for users, orders, content and everything your site needs to remember.</p>
-        </article>
+      <div class="stack-strip reveal">
+        <strong>Built with:</strong> Next.js <span class="dot">·</span> Node.js <span class="dot">·</span> Postgres <span>— front end, back end, and database as one system.</span>
       </div>
     </div>
   </section>
@@ -223,71 +304,113 @@
   <!-- PRICING -->
   <section id="pricing" class="alt">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head reveal">
         <p class="kicker">Pricing</p>
-        <h2>Real prices. No "book a call to find out."</h2>
-        <p>These are the actual prices and the actual places to get them. Not sure which fits? Ask first — you'll get honest options and a price before anything starts.</p>
+        <h2>Landing page &amp; website packages — real prices</h2>
+        <p>No "book a call to find out." These are the actual prices, and where to get them.</p>
       </div>
 
-      <div class="price-hero">
+      <article class="featured reveal">
+        <span class="badge">Most Popular</span>
         <div>
           <h3>The $100 Landing Page</h3>
-          <p>A high-converting landing page built around one offer and one goal — a launch, a signup, a product. Mobile-friendly and ready to share when it's done. Paid through secure Stripe checkout.</p>
+          <p>A landing page built around one offer and one goal. Mobile-friendly, ready to share, paid through secure Stripe checkout.</p>
         </div>
         <div class="cta-cell">
           <div class="amount">$100<small>flat price</small></div>
           <a class="btn teal" href="https://buy.stripe.com/fZu8wPadK67g1zk77a8N202">Get the $100 landing page</a>
         </div>
-      </div>
+      </article>
 
       <div class="tiers">
-        <article class="tier">
+        <article class="tier reveal">
           <h3>Business Websites — WordPress / Shopify</h3>
           <div class="prices">$80 / $200 / $500</div>
-          <p>A full website for your business or store: WordPress or Shopify if you want to edit it yourself. Three packages on Fiverr — pick by scope. Payment is held by Fiverr and only released when the work is delivered.</p>
+          <p>A full business website or Shopify store you can edit yourself. Three Fiverr packages — payment held by Fiverr until delivery.</p>
           <a class="btn ghost" href="https://www.fiverr.com/magicfind/build-websites-or-web-applications">See website packages on Fiverr</a>
         </article>
-        <article class="tier">
+        <article class="tier reveal" style="--d:.08s">
           <h3>Business Websites — Next.js</h3>
           <div class="prices">$80 / $200 / $500</div>
-          <p>Prefer modern speed? The same three package tiers, built as a fast Next.js site instead. Three packages on Fiverr — pick by scope, with Fiverr holding payment until delivery.</p>
+          <p>The same three tiers, built as a fast Next.js website instead. Payment held by Fiverr until delivery.</p>
           <a class="btn ghost" href="https://www.fiverr.com/magicfind/build-a-fast-modern-website-with-next-js-and-react">See Next.js packages on Fiverr</a>
         </article>
-        <article class="tier">
+        <article class="tier reveal" style="--d:.16s">
           <h3>SaaS &amp; Custom Builds</h3>
           <div class="prices">$200 / $500 / $1,200</div>
-          <p>A SaaS website and landing page built to convert signups, or a custom build scoped around what your product actually needs. Three packages on Fiverr — pick by scope.</p>
+          <p>A SaaS website and landing page built to convert signups — or a custom build scoped to your product.</p>
           <a class="btn ghost" href="https://www.fiverr.com/magicfind/build-a-saas-website-and-landing-page-that-converts-signups">See SaaS packages on Fiverr</a>
         </article>
       </div>
-      <p class="price-note">Something that doesn't fit a box? <a href="#contact">Ask about a custom build</a> — you'll get an honest answer and a price before anything starts.</p>
+      <p class="price-note reveal">Doesn't fit a box? <a href="#contact">Ask about a custom build</a> — price first, always.</p>
     </div>
   </section>
 
   <!-- RECENT BUILDS -->
   <section id="builds">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head reveal">
         <p class="kicker">Proof of work</p>
         <h2>Recent builds — go look for yourself</h2>
-        <p>No screenshots of other people's sites and no borrowed logos. These are live properties I designed and built, running right now.</p>
+        <p>Live sites I designed and built. No borrowed screenshots, no stock logos.</p>
       </div>
       <div class="builds">
-        <a class="build" href="https://www.jaysmoneyguides.com">
+        <a class="build reveal" href="https://www.jaysmoneyguides.com">
           <h3>JaysMoneyGuides.com</h3>
-          <p>My own publication — a full Next.js site with a bookstore, guides, and online checkout, built and maintained by me.</p>
+          <p>My publication and bookstore — a full Next.js site with checkout, built and run by me.</p>
           <span class="go">Visit the site →</span>
         </a>
-        <a class="build" href="https://the-guide-vault.vercel.app">
+        <a class="build reveal" style="--d:.08s" href="https://the-guide-vault.vercel.app">
           <h3>The Guide Vault</h3>
-          <p>A digital bookstore storefront for my ebook catalog, with product pages and instant-delivery checkout.</p>
+          <p>A digital bookstore storefront with product pages and instant-delivery checkout.</p>
           <span class="go">Visit the Vault →</span>
         </a>
-        <a class="build" href="https://rivalarcade.vercel.app">
+        <a class="build reveal" style="--d:.16s" href="https://rivalarcade.vercel.app">
           <h3>RivalArcade</h3>
-          <p>A competitive skill-games web app I'm building — accounts, live play, and in-game purchases.</p>
+          <p>A competitive skill-games web app — accounts, live play, in-game purchases.</p>
           <span class="go">Visit RivalArcade →</span>
         </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIVERR -->
+  <section id="fiverr" class="fiverr">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">On Fiverr</p>
+        <h2>Hire me on Fiverr — seller "magicfind"</h2>
+        <p>Same work, Fiverr's checkout. Your payment stays held by Fiverr until the project is delivered.</p>
+      </div>
+      <div class="gigs">
+        <a class="gig reveal" href="https://www.fiverr.com/magicfind/build-websites-or-web-applications">
+          <h3>Websites — WordPress &amp; Shopify</h3>
+          <div class="gig-prices">$80 / $200 / $500</div>
+          <p>Business websites and stores you can edit yourself.</p>
+          <span class="go">View gig →</span>
+        </a>
+        <a class="gig reveal" style="--d:.08s" href="https://www.fiverr.com/magicfind/build-a-fast-modern-website-with-next-js-and-react">
+          <h3>Fast Next.js Websites</h3>
+          <div class="gig-prices">$80 / $200 / $500</div>
+          <p>Modern, fast-loading websites built with Next.js and React.</p>
+          <span class="go">View gig →</span>
+        </a>
+        <a class="gig reveal" href="https://www.fiverr.com/magicfind/build-a-saas-website-and-landing-page-that-converts-signups">
+          <h3>SaaS Websites &amp; Landing Pages</h3>
+          <div class="gig-prices">$200 / $500 / $1,200</div>
+          <p>SaaS sites and landing pages built to convert signups.</p>
+          <span class="go">View gig →</span>
+        </a>
+        <a class="gig reveal" style="--d:.08s" href="https://www.fiverr.com/magicfind/be-your-social-media-marketing-manager-for-daily-posts-and-shorts">
+          <h3>Social Media Marketing</h3>
+          <div class="gig-prices">$100 / $250 / $450</div>
+          <p>Daily posts and Shorts that keep your business visible.</p>
+          <span class="go">View gig →</span>
+        </a>
+      </div>
+      <div class="fiverr-cta reveal">
+        <a class="btn teal" href="https://www.fiverr.com/magicfind">Hire me on Fiverr</a>
+        <p>Four gigs, real prices, Fiverr buyer protection on every order.</p>
       </div>
     </div>
   </section>
@@ -295,25 +418,25 @@
   <!-- HOW IT WORKS -->
   <section id="how" class="alt">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head reveal">
         <p class="kicker">How it works</p>
         <h2>Three steps, no surprises</h2>
       </div>
       <div class="steps">
-        <article class="step">
+        <article class="step reveal">
           <div class="num">1</div>
-          <h3>Tell me about your project</h3>
-          <p>Email me what you're building, who it should reach, and anything you already have — text, photos, a logo. I reply with honest options and a clear price before any work starts. If I'm not the right fit, I'll say so.</p>
+          <h3>Tell me the project</h3>
+          <p>Email what you're building and who it's for. You get honest options and a clear price first.</p>
         </article>
-        <article class="step">
+        <article class="step reveal" style="--d:.08s">
           <div class="num">2</div>
           <h3>I build it</h3>
-          <p>I build your site and keep you posted as it comes together, with revision rounds included per your package. Anything beyond the agreed scope gets a price first — never a surprise bill.</p>
+          <p>I design and build your site, with updates as it comes together. Extra scope gets priced before it's added.</p>
         </article>
-        <article class="step">
+        <article class="step reveal" style="--d:.16s">
           <div class="num">3</div>
           <h3>You launch</h3>
-          <p>Your site goes live on your own domain, in your name — you own it outright, and I show you how to update it.</p>
+          <p>Your site goes live on your domain, in your name. You own it — and I'll show you how to update it.</p>
         </article>
       </div>
     </div>
@@ -322,14 +445,14 @@
   <!-- ABOUT -->
   <section id="about">
     <div class="wrap about-grid">
-      <div>
-        <img src="assets/jay-lopez-portrait.webp" alt="Jay Lopez, founder of JaysMoneyGuides and WebSales" width="340" height="510" loading="lazy">
+      <div class="reveal">
+        <img src="assets/jay-lopez-portrait.webp" alt="Jay Lopez, Next.js developer and website designer, portrait in an office" width="340" height="510" loading="lazy">
       </div>
-      <div>
-        <h2>About Jay</h2>
-        <p>I'm Jay Lopez, founder of JaysMoneyGuides — an online business publication covering affiliate marketing, SEO, blogging and digital income strategies. Everything on that site, I built myself.</p>
-        <p>I build with Next.js and React on the front end, Node.js on the back end, and Postgres underneath — the same modern stack behind the sites in the Recent Builds section above. WebSales is where I offer that same work to other small businesses.</p>
-        <p>When you hire me, you talk to me — the person who designs, builds, and hands over your site. Your domain, hosting and site stay in your name from day one.</p>
+      <div class="reveal" style="--d:.1s">
+        <h2>About Jay Lopez — the person who builds your site</h2>
+        <p>I'm the founder of <a href="https://www.jaysmoneyguides.com">JaysMoneyGuides.com</a> — my main hub for guides on online business, SEO, and digital income. Everything there, I built myself.</p>
+        <p>WebSales is where I offer that same work to other small businesses: Next.js and React up front, Node.js and Postgres behind it.</p>
+        <p>When you hire me, you talk to me — the person who designs, builds, and hands over your site.</p>
       </div>
     </div>
   </section>
@@ -337,12 +460,12 @@
   <!-- CONTACT -->
   <section id="contact" style="padding-top:0">
     <div class="wrap">
-      <div class="contact-band">
+      <div class="contact-band reveal">
         <h2>Ready when you are.</h2>
-        <p>Start with the flat $100 landing page, pick a package on Fiverr, or just ask — every route starts with options and a price, never a surprise bill.</p>
+        <p>Start with the $100 landing page, pick a package on Fiverr, or just ask. Price first — never a surprise bill.</p>
         <div class="contact-options">
           <a class="btn" href="mailto:jaysmoneyguides@zohomail.com">Email me: jaysmoneyguides@zohomail.com</a>
-          <a class="btn ghost" style="border-color:#c8d6ea;color:#fff" href="tel:+18189196631">Call: 818-919-6631</a>
+          <a class="btn ghost light" href="tel:+18189196631">Call: 818-919-6631</a>
         </div>
       </div>
     </div>
@@ -353,9 +476,55 @@
 <footer>
   <div class="wrap footer-in">
     <div>© 2026 Jay Lopez · WebSales — part of <a href="https://www.jaysmoneyguides.com">JaysMoneyGuides</a></div>
-    <div><a href="mailto:jaysmoneyguides@zohomail.com">jaysmoneyguides@zohomail.com</a> · <a href="tel:+18189196631">818-919-6631</a></div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="https://www.jaysmoneyguides.com">JaysMoneyGuides.com</a>
+      <a href="https://www.fiverr.com/magicfind">Fiverr — magicfind</a>
+      <a href="mailto:jaysmoneyguides@zohomail.com">jaysmoneyguides@zohomail.com</a>
+      <a href="tel:+18189196631">818-919-6631</a>
+    </nav>
   </div>
 </footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Sticky header shadow */
+  var header = document.getElementById('site-header');
+  var onScrollHeader = function(){ header.classList.toggle('scrolled', window.scrollY > 8); };
+  window.addEventListener('scroll', onScrollHeader, {passive:true});
+  onScrollHeader();
+
+  /* Scroll reveal */
+  var revealEls = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    revealEls.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
+      });
+    }, {threshold: .12, rootMargin: '0px 0px -40px 0px'});
+    revealEls.forEach(function(el){ io.observe(el); });
+  }
+
+  /* Subtle hero parallax */
+  var photo = document.getElementById('hero-photo');
+  if (photo && !reduce) {
+    var ticking = false;
+    window.addEventListener('scroll', function(){
+      if (!ticking) {
+        window.requestAnimationFrame(function(){
+          var y = window.scrollY;
+          if (y < 700) { photo.style.transform = 'translateY(' + (y * 0.05) + 'px)'; }
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, {passive:true});
+  }
+})();
+</script>
 
 </body>
 </html>
