@@ -195,6 +195,83 @@
   .footer-links a{padding:6px 0;display:inline-flex;align-items:center;min-height:44px}
   .contact-options .btn{max-width:100%;white-space:normal;text-align:center}
 
+  /* ===== Round 2 upgrades ===== */
+  /* Stronger cards everywhere */
+  .card{position:relative;overflow:hidden;border-color:#d7e1ef;box-shadow:0 8px 24px rgba(16,24,39,.08)}
+  .card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--grad);opacity:.85}
+  .card:hover{box-shadow:0 22px 46px rgba(16,24,39,.16);border-color:#bccfe8}
+  .step{border-color:#d7e1ef;box-shadow:0 8px 24px rgba(16,24,39,.08)}
+  .step:hover{box-shadow:0 22px 46px rgba(16,24,39,.16)}
+  .gig{box-shadow:0 10px 26px rgba(0,0,0,.25)}
+  .tier{border:1px solid transparent;background:linear-gradient(#ffffff,#ffffff) padding-box,linear-gradient(160deg,#d7e1ef,#eef3fa) border-box;box-shadow:0 10px 28px rgba(16,24,39,.09)}
+  .tier:hover{box-shadow:0 24px 50px rgba(16,24,39,.17)}
+  .tiers{grid-template-columns:repeat(2,1fr)}
+  .trows{margin-top:18px;display:flex;flex-direction:column;gap:10px}
+  .trow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--body);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .tmeta{display:flex;align-items:baseline;gap:10px}
+  .tname{font-weight:700;color:var(--gray);font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}
+  .tprice{font-weight:800;color:var(--navy);font-size:1.12rem}
+  .tactions{display:flex;gap:8px;flex-wrap:wrap}
+  .btn.mini{min-height:40px;padding:7px 14px;font-size:.85rem;border-radius:8px}
+  .btn.navy{background:var(--navy)}
+  .btn.navy:hover{background:var(--charcoal);box-shadow:0 8px 18px rgba(16,24,39,.32)}
+
+  /* $100 card — blinking badge + pulsing glow (Jay's request) */
+  .featured{animation:cardPulse 1.7s ease-in-out infinite}
+  @keyframes cardPulse{0%,100%{box-shadow:0 16px 44px rgba(52,120,246,.18)}50%{box-shadow:0 16px 58px rgba(24,169,153,.55),0 0 0 4px rgba(24,169,153,.40)}}
+  .featured .badge{animation:badgeBlink 1.15s ease-in-out infinite}
+  @keyframes badgeBlink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.07)}}
+
+  /* Builds with screenshots */
+  .builds{grid-template-columns:repeat(2,1fr)}
+  .build{padding:0;overflow:hidden}
+  .build img{width:100%;height:200px;object-fit:cover;object-position:top center;border-bottom:1px solid rgba(255,255,255,.12)}
+  .build .build-body{padding:22px 26px 26px}
+
+  /* Booking widget */
+  .book-card{background:linear-gradient(#ffffff,#ffffff) padding-box,var(--grad) border-box;border:2px solid transparent;border-radius:18px;padding:36px;box-shadow:0 18px 46px rgba(16,24,39,.12)}
+  .book-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+  .field{display:flex;flex-direction:column;gap:8px}
+  .field label,.field-label{font-weight:800;color:var(--navy);font-size:.92rem}
+  .field input,.field select{min-height:48px;border:2px solid var(--line);border-radius:10px;padding:10px 14px;font:inherit;color:var(--ink);background:#fff;width:100%}
+  .field input:focus,.field select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(52,120,246,.18)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{min-height:44px;border:2px solid var(--line);border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;font-size:.92rem;color:var(--navy);background:#fff;cursor:pointer;transition:background .2s ease,color .2s ease,border-color .2s ease}
+  .chip:hover{border-color:var(--blue)}
+  .chip[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .book-error{color:#b3261e;font-weight:700;margin-top:16px}
+  .book-card .btn{margin-top:20px}
+  .book-note{color:var(--gray);font-size:.92rem;margin-top:14px}
+
+  /* Subscribe */
+  .subscribe-band{background:linear-gradient(150deg,var(--navy),var(--charcoal));color:#fff;border-radius:18px;padding:46px 40px;text-align:center;box-shadow:var(--shadow-lg)}
+  .subscribe-band h2{font-size:clamp(1.5rem,4vw,1.9rem);font-weight:800;margin-bottom:10px}
+  .subscribe-band p{color:#c8d6ea;max-width:34rem;margin:0 auto}
+  .sub-form{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+  .sub-form input{min-height:48px;border-radius:10px;border:2px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;padding:10px 16px;font:inherit;width:min(320px,100%)}
+  .sub-form input::placeholder{color:#9fb2cc}
+  .sub-form input:focus{outline:none;border-color:var(--teal)}
+  .sub-msg{margin-top:14px;font-weight:700;min-height:1.4em}
+  .sub-msg.ok{color:#5eead4}
+  .sub-msg.err{color:#fda4af}
+  .sub-msg a{color:#fff;text-decoration:underline}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* Back to top */
+  #toTop{position:fixed;right:20px;bottom:20px;width:48px;height:48px;border-radius:50%;border:none;background:var(--grad);color:#fff;font-size:1.3rem;font-weight:800;line-height:1;cursor:pointer;box-shadow:0 12px 26px rgba(16,24,39,.35);opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .3s ease,transform .3s ease;z-index:60}
+  #toTop.show{opacity:1;pointer-events:auto;transform:none}
+  #toTop:hover{filter:brightness(1.08)}
+
+  @media (max-width:900px){
+    .book-grid{grid-template-columns:1fr}
+    .book-card{padding:26px 20px}
+    .subscribe-band{padding:36px 22px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .featured,.featured .badge{animation:none !important}
+    #toTop{transition:none}
+  }
+
   @media (max-width:900px){
     .hero-grid,.about-grid{grid-template-columns:1fr}
     .hero{padding:52px 0 60px}
@@ -229,6 +306,7 @@
       <a href="#pricing">Pricing</a>
       <a href="#fiverr">Fiverr</a>
       <a href="#how">How it works</a>
+      <a href="#book">Book a call</a>
       <a href="#about">About</a>
       <a href="https://www.jaysmoneyguides.com">JaysMoneyGuides</a>
       <a class="btn small" href="#contact">Start a project</a>
@@ -325,21 +403,111 @@
       <div class="tiers">
         <article class="tier reveal">
           <h3>Business Websites — WordPress / Shopify</h3>
-          <div class="prices">$80 / $200 / $500</div>
-          <p>A full business website or Shopify store you can edit yourself. Three Fiverr packages — payment held by Fiverr until delivery.</p>
-          <a class="btn ghost" href="https://www.fiverr.com/magicfind/build-websites-or-web-applications">See website packages on Fiverr</a>
+          <p>A full business website or Shopify store you can edit yourself. Pay direct with Stripe, or order on Fiverr — Fiverr holds payment until delivery.</p>
+          <div class="trows">
+            <div class="trow">
+              <span class="tmeta"><span class="tname">Starter</span><span class="tprice">$80</span></span>
+              <span class="tactions">
+                <a class="btn navy mini" href="https://buy.stripe.com/8x2cN54Tq8fo7XI1MQ8N20w">Pay with Stripe</a>
+                <a class="btn ghost mini" href="https://www.fiverr.com/magicfind/build-websites-or-web-applications">Order on Fiverr</a>
+              </span>
+            </div>
+            <div class="trow">
+              <span class="tmeta"><span class="tname">Growth</span><span class="tprice">$200</span></span>
+              <span class="tactions">
+                <a class="btn navy mini" href="https://buy.stripe.com/00w14ngC8fHQdi20IM8N20x">Pay with Stripe</a>
+                <a class="btn ghost mini" href="https://www.fiverr.com/magicfind/build-websites-or-web-applications">Order on Fiverr</a>
+              </span>
+            </div>
+            <div class="trow">
+              <span class="tmeta"><span class="tname">Premium</span><span class="tprice">$500</span></span>
+              <span class="tactions">
+                <a class="btn navy mini" href="https://buy.stripe.com/cNieVd5Xuanw6TE0IM8N20y">Pay with Stripe</a>
+                <a class="btn ghost mini" href="https://www.fiverr.com/magicfind/build-websites-or-web-applications">Order on Fiverr</a>
+              </span>
+            </div>
+          </div>
         </article>
         <article class="tier reveal" style="--d:.08s">
           <h3>Business Websites — Next.js</h3>
-          <div class="prices">$80 / $200 / $500</div>
-          <p>The same three tiers, built as a fast Next.js website instead. Payment held by Fiverr until delivery.</p>
-          <a class="btn ghost" href="https://www.fiverr.com/magicfind/build-a-fast-modern-website-with-next-js-and-react">See Next.js packages on Fiverr</a>
+          <p>The same three tiers, built as a fast Next.js website instead. Pay direct with Stripe, or order on Fiverr — Fiverr holds payment until delivery.</p>
+          <div class="trows">
+            <div class="trow">
+              <span class="tmeta"><span class="tname">Starter</span><span class="tprice">$80</span></span>
+              <span class="tactions">
+                <a class="btn navy mini" href="https://buy.stripe.com/fZu28r0Daanw5PAbnq8N20z">Pay with Stripe</a>
+                <a class="btn ghost mini" href="https://www.fiverr.com/magicfind/build-a-fast-modern-website-with-next-js-and-react">Order on Fiverr</a>
+              </span>
+            </div>
+            <div class="trow">
+              <span class="tmeta"><span class="tname">Growth</span><span class="tprice">$200</span></span>
+              <span class="tactions">
+                <a class="btn navy mini" href="https://buy.stripe.com/fZuaEXfy467g2Doajm8N20A">Pay with Stripe</a>
+                <a class="btn ghost mini" href="https://www.fiverr.com/magicfind/build-a-fast-modern-website-with-next-js-and-react">Order on Fiverr</a>
+              </span>
+            </div>
+            <div class="trow">
+              <span class="tmeta"><span class="tname">Premium</span><span class="tprice">$500</span></span>
+              <span class="tactions">
+                <a class="btn navy mini" href="https://buy.stripe.com/6oU7sL4TqeDM1zk3UY8N20B">Pay with Stripe</a>
+                <a class="btn ghost mini" href="https://www.fiverr.com/magicfind/build-a-fast-modern-website-with-next-js-and-react">Order on Fiverr</a>
+              </span>
+            </div>
+          </div>
         </article>
-        <article class="tier reveal" style="--d:.16s">
+        <article class="tier reveal">
           <h3>SaaS &amp; Custom Builds</h3>
-          <div class="prices">$200 / $500 / $1,200</div>
-          <p>A SaaS website and landing page built to convert signups — or a custom build scoped to your product.</p>
-          <a class="btn ghost" href="https://www.fiverr.com/magicfind/build-a-saas-website-and-landing-page-that-converts-signups">See SaaS packages on Fiverr</a>
+          <p>A SaaS website and landing page built to convert signups — or a custom build scoped to your product. Pay direct with Stripe, or order on Fiverr.</p>
+          <div class="trows">
+            <div class="trow">
+              <span class="tmeta"><span class="tname">Starter</span><span class="tprice">$200</span></span>
+              <span class="tactions">
+                <a class="btn navy mini" href="https://buy.stripe.com/eVq5kD85C3Z86TE9fi8N20C">Pay with Stripe</a>
+                <a class="btn ghost mini" href="https://www.fiverr.com/magicfind/build-a-saas-website-and-landing-page-that-converts-signups">Order on Fiverr</a>
+              </span>
+            </div>
+            <div class="trow">
+              <span class="tmeta"><span class="tname">Growth</span><span class="tprice">$500</span></span>
+              <span class="tactions">
+                <a class="btn navy mini" href="https://buy.stripe.com/dRm4gz4TqgLU2Dodvy8N20D">Pay with Stripe</a>
+                <a class="btn ghost mini" href="https://www.fiverr.com/magicfind/build-a-saas-website-and-landing-page-that-converts-signups">Order on Fiverr</a>
+              </span>
+            </div>
+            <div class="trow">
+              <span class="tmeta"><span class="tname">Premium</span><span class="tprice">$1,200</span></span>
+              <span class="tactions">
+                <a class="btn navy mini" href="https://buy.stripe.com/5kQ9AT99G53c5PAcru8N20E">Pay with Stripe</a>
+                <a class="btn ghost mini" href="https://www.fiverr.com/magicfind/build-a-saas-website-and-landing-page-that-converts-signups">Order on Fiverr</a>
+              </span>
+            </div>
+          </div>
+        </article>
+        <article class="tier reveal" style="--d:.08s">
+          <h3>Social Media Marketing</h3>
+          <p>Daily posts and Shorts that keep your business visible. Pay direct with Stripe, or order on Fiverr — Fiverr holds payment until delivery.</p>
+          <div class="trows">
+            <div class="trow">
+              <span class="tmeta"><span class="tname">Starter</span><span class="tprice">$100</span></span>
+              <span class="tactions">
+                <a class="btn navy mini" href="https://buy.stripe.com/3cI6oHeu053cem64Z28N20F">Pay with Stripe</a>
+                <a class="btn ghost mini" href="https://www.fiverr.com/magicfind/be-your-social-media-marketing-manager-for-daily-posts-and-shorts">Order on Fiverr</a>
+              </span>
+            </div>
+            <div class="trow">
+              <span class="tmeta"><span class="tname">Growth</span><span class="tprice">$250</span></span>
+              <span class="tactions">
+                <a class="btn navy mini" href="https://buy.stripe.com/8x228r99G3Z87XI4Z28N20G">Pay with Stripe</a>
+                <a class="btn ghost mini" href="https://www.fiverr.com/magicfind/be-your-social-media-marketing-manager-for-daily-posts-and-shorts">Order on Fiverr</a>
+              </span>
+            </div>
+            <div class="trow">
+              <span class="tmeta"><span class="tname">Premium</span><span class="tprice">$450</span></span>
+              <span class="tactions">
+                <a class="btn navy mini" href="https://buy.stripe.com/cNibJ199G0MWfqafDG8N20H">Pay with Stripe</a>
+                <a class="btn ghost mini" href="https://www.fiverr.com/magicfind/be-your-social-media-marketing-manager-for-daily-posts-and-shorts">Order on Fiverr</a>
+              </span>
+            </div>
+          </div>
         </article>
       </div>
       <p class="price-note reveal">Doesn't fit a box? <a href="#contact">Ask about a custom build</a> — price first, always.</p>
@@ -356,19 +524,36 @@
       </div>
       <div class="builds">
         <a class="build reveal" href="https://www.jaysmoneyguides.com">
-          <h3>JaysMoneyGuides.com</h3>
-          <p>My publication and bookstore — a full Next.js site with checkout, built and run by me.</p>
-          <span class="go">Visit the site →</span>
+          <img src="assets/builds/jaysmoneyguides.webp" alt="Screenshot of the JaysMoneyGuides.com homepage — 'Build Your Online Income. One Practical Guide at a Time.'" width="1024" height="640" loading="lazy">
+          <div class="build-body">
+            <h3>JaysMoneyGuides.com</h3>
+            <p>My publication and bookstore — a full Next.js site with checkout, built and run by me.</p>
+            <span class="go">Visit the site →</span>
+          </div>
         </a>
         <a class="build reveal" style="--d:.08s" href="https://the-guide-vault.vercel.app">
-          <h3>The Guide Vault</h3>
-          <p>A digital bookstore storefront with product pages and instant-delivery checkout.</p>
-          <span class="go">Visit the Vault →</span>
+          <img src="assets/builds/guide-vault.webp" alt="Screenshot of The Guide Vault ebook store homepage — 'Playbooks that pay.'" width="1024" height="640" loading="lazy">
+          <div class="build-body">
+            <h3>The Guide Vault</h3>
+            <p>A digital bookstore storefront with product pages and instant-delivery checkout.</p>
+            <span class="go">Visit the Vault →</span>
+          </div>
         </a>
-        <a class="build reveal" style="--d:.16s" href="https://rivalarcade.vercel.app">
-          <h3>RivalArcade</h3>
-          <p>A competitive skill-games web app — accounts, live play, in-game purchases.</p>
-          <span class="go">Visit RivalArcade →</span>
+        <a class="build reveal" href="https://rivalarcadewebsite1.vercel.app">
+          <img src="assets/builds/rivalarcade.webp" alt="Screenshot of the RivalArcade website homepage — 'Enter the Arena. Compete. Win.'" width="1024" height="640" loading="lazy">
+          <div class="build-body">
+            <h3>RivalArcade</h3>
+            <p>A competitive skill-games platform — accounts, live play, in-game purchases.</p>
+            <span class="go">Visit RivalArcade →</span>
+          </div>
+        </a>
+        <a class="build reveal" style="--d:.08s" href="https://websales-chi.vercel.app">
+          <img src="assets/builds/websales.webp" alt="Screenshot of the WebSales homepage — this website design service site" width="1024" height="640" loading="lazy">
+          <div class="build-body">
+            <h3>WebSales</h3>
+            <p>This site itself — designed and built by me as a one-page sales site for my web work.</p>
+            <span class="go">You're looking at it →</span>
+          </div>
         </a>
       </div>
     </div>
@@ -442,6 +627,52 @@
     </div>
   </section>
 
+  <!-- BOOK A CALL -->
+  <section id="book">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">Book a call</p>
+        <h2>Book a free intro call</h2>
+        <p>Pick a service, a day, and a time. Fifteen minutes, no pressure, no sales script.</p>
+      </div>
+      <form class="book-card reveal" id="book-form" novalidate>
+        <div class="book-grid">
+          <div class="field">
+            <label for="bk-service">Service</label>
+            <select id="bk-service" required>
+              <option value="">Choose a service…</option>
+              <option>Landing Page — $100 flat</option>
+              <option>WordPress / Shopify Website</option>
+              <option>Next.js Website</option>
+              <option>SaaS Website &amp; Landing Page</option>
+              <option>Social Media Marketing</option>
+              <option>Custom build — not sure yet</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bk-date">Date (next 14 days)</label>
+            <input type="date" id="bk-date" required>
+          </div>
+          <div class="field">
+            <label for="bk-name">Your name</label>
+            <input type="text" id="bk-name" autocomplete="name" required placeholder="Jane Smith">
+          </div>
+          <div class="field">
+            <label for="bk-email">Your email</label>
+            <input type="email" id="bk-email" autocomplete="email" required placeholder="jane@company.com">
+          </div>
+        </div>
+        <div class="field">
+          <span class="field-label" id="bk-time-label">Time (Pacific)</span>
+          <div class="chips" role="group" aria-labelledby="bk-time-label" id="bk-times"></div>
+        </div>
+        <p class="book-error" id="bk-error" role="alert" hidden></p>
+        <button class="btn teal" type="submit">Request this time</button>
+        <p class="book-note">Requesting opens your email app with everything prefilled — Jay confirms every booking personally by email.</p>
+      </form>
+    </div>
+  </section>
+
   <!-- ABOUT -->
   <section id="about">
     <div class="wrap about-grid">
@@ -457,6 +688,22 @@
     </div>
   </section>
 
+  <!-- WEEKLY TIP SIGNUP -->
+  <section id="tips" style="padding-top:0">
+    <div class="wrap">
+      <div class="subscribe-band reveal">
+        <h2>Get one practical website tip a week</h2>
+        <p>One short email each week — a practical website or online-business tip. No spam, unsubscribe anytime.</p>
+        <form class="sub-form" id="sub-form" novalidate>
+          <label class="sr-only" for="sub-email">Email address</label>
+          <input type="email" id="sub-email" placeholder="you@company.com" autocomplete="email" required>
+          <button class="btn teal" type="submit">Sign up free</button>
+        </form>
+        <p class="sub-msg" id="sub-msg" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
   <!-- CONTACT -->
   <section id="contact" style="padding-top:0">
     <div class="wrap">
@@ -465,6 +712,7 @@
         <p>Start with the $100 landing page, pick a package on Fiverr, or just ask. Price first — never a surprise bill.</p>
         <div class="contact-options">
           <a class="btn" href="mailto:jaysmoneyguides@zohomail.com">Email me: jaysmoneyguides@zohomail.com</a>
+          <a class="btn teal" href="#book">Book a free intro call</a>
           <a class="btn ghost light" href="tel:+18189196631">Call: 818-919-6631</a>
         </div>
       </div>
@@ -479,6 +727,11 @@
     <nav class="footer-links" aria-label="Footer">
       <a href="https://www.jaysmoneyguides.com">JaysMoneyGuides.com</a>
       <a href="https://www.fiverr.com/magicfind">Fiverr — magicfind</a>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="refund.html">Refund Policy</a>
       <a href="mailto:jaysmoneyguides@zohomail.com">jaysmoneyguides@zohomail.com</a>
       <a href="tel:+18189196631">818-919-6631</a>
     </nav>
@@ -522,6 +775,131 @@
         ticking = true;
       }
     }, {passive:true});
+  }
+})();
+</script>
+
+<button id="toTop" type="button" aria-label="Back to top" title="Back to top">↑</button>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Back to top */
+  var toTop = document.getElementById('toTop');
+  var onScrollTop = function(){ toTop.classList.toggle('show', window.scrollY > 600); };
+  window.addEventListener('scroll', onScrollTop, {passive:true});
+  onScrollTop();
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top: 0, behavior: reduce ? 'auto' : 'smooth'});
+  });
+
+  /* Booking widget */
+  var form = document.getElementById('book-form');
+  if (form) {
+    var dateInput = document.getElementById('bk-date');
+    var chipsWrap = document.getElementById('bk-times');
+    var errorEl = document.getElementById('bk-error');
+    var selectedTime = '';
+    var fmtISO = function(d){
+      var m = String(d.getMonth() + 1).padStart(2, '0');
+      var day = String(d.getDate()).padStart(2, '0');
+      return d.getFullYear() + '-' + m + '-' + day;
+    };
+    var today = new Date(); today.setHours(0,0,0,0);
+    var maxDate = new Date(today); maxDate.setDate(maxDate.getDate() + 14);
+    dateInput.min = fmtISO(today);
+    dateInput.max = fmtISO(maxDate);
+
+    var slots = ['9:00 AM','10:00 AM','11:00 AM','12:00 PM','1:00 PM','2:00 PM','3:00 PM','4:00 PM','5:00 PM'];
+    slots.forEach(function(slot){
+      var chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'chip';
+      chip.textContent = slot;
+      chip.setAttribute('aria-pressed', 'false');
+      chip.addEventListener('click', function(){
+        selectedTime = slot;
+        chipsWrap.querySelectorAll('.chip').forEach(function(c){ c.setAttribute('aria-pressed', 'false'); });
+        chip.setAttribute('aria-pressed', 'true');
+      });
+      chipsWrap.appendChild(chip);
+    });
+
+    window.WebSalesBook = {
+      compose: function(service, dateVal, time, name, email){
+        var d = new Date(dateVal + 'T12:00:00');
+        var dateStr = d.toLocaleDateString('en-US', {weekday: 'short', month: 'short', day: 'numeric', year: 'numeric'});
+        var subject = 'Booking request — ' + service + ' — ' + dateStr + ' ' + time;
+        var body = [
+          'Hi Jay,',
+          '',
+          'I would like to book a free intro call.',
+          '',
+          'Service: ' + service,
+          'Date: ' + dateStr,
+          'Time: ' + time + ' (Pacific)',
+          'Name: ' + name,
+          'Email: ' + email,
+          '',
+          'Please confirm this time or suggest another. Thanks!'
+        ].join('\n');
+        return 'mailto:jaysmoneyguides@zohomail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      }
+    };
+
+    form.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      var service = document.getElementById('bk-service').value;
+      var name = document.getElementById('bk-name').value.trim();
+      var email = document.getElementById('bk-email').value.trim();
+      var missing = [];
+      if (!service) missing.push('a service');
+      if (!dateInput.value) missing.push('a date');
+      if (!selectedTime) missing.push('a time');
+      if (!name) missing.push('your name');
+      if (!email || email.indexOf('@') < 1) missing.push('a valid email');
+      if (missing.length) {
+        errorEl.textContent = 'Please add ' + missing.join(', ') + ' so Jay can confirm your call.';
+        errorEl.hidden = false;
+        return;
+      }
+      errorEl.hidden = true;
+      window.location.href = window.WebSalesBook.compose(service, dateInput.value, selectedTime, name, email);
+    });
+  }
+
+  /* Weekly-tip signup — posts to the JaysMoneyGuides subscriber list */
+  var subForm = document.getElementById('sub-form');
+  if (subForm) {
+    var subMsg = document.getElementById('sub-msg');
+    subForm.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      var email = document.getElementById('sub-email').value.trim();
+      if (!email || email.indexOf('@') < 1) {
+        subMsg.className = 'sub-msg err';
+        subMsg.textContent = 'Please enter a valid email address.';
+        return;
+      }
+      subMsg.className = 'sub-msg';
+      subMsg.textContent = 'Signing you up…';
+      fetch('https://www.jaysmoneyguides.com/api/subscribers', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({email: email, name: 'WebSales visitor', source: 'websales'})
+      }).then(function(res){
+        return res.json().catch(function(){ return {}; }).then(function(data){
+          if (res.ok && data.success) {
+            subMsg.className = 'sub-msg ok';
+            subMsg.textContent = 'You\'re in — check your inbox for a welcome email.';
+            subForm.reset();
+          } else { throw new Error('signup failed'); }
+        });
+      }).catch(function(){
+        subMsg.className = 'sub-msg err';
+        subMsg.innerHTML = 'That didn\'t go through — you can also sign up at <a href="https://www.jaysmoneyguides.com">JaysMoneyGuides.com</a>.';
+      });
+    });
   }
 })();
 </script>
