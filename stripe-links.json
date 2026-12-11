@@ -1,141 +1,141 @@
 {
-  "wordpress_shopify_starter": {
-    "product_id": "prod_VlpXCGUwXvCTh1",
-    "price_id": "price_1UkHsSGi9F1ta4Cwz3R0OTwy",
-    "service": "WordPress/Shopify Website",
-    "tier": "Starter",
-    "amount_usd": 80,
-    "product_name": "WebSales \u2014 WordPress/Shopify Website (Starter)",
-    "payment_link_id": "plink_1UkHsTGi9F1ta4CwYcJcgNAT",
-    "payment_link_url": "https://buy.stripe.com/8x2cN54Tq8fo7XI1MQ8N20w",
-    "redirect": "https://websales-chi.vercel.app/#book"
-  },
-  "wordpress_shopify_growth": {
-    "product_id": "prod_VlpXm4mNciQrs8",
-    "price_id": "price_1UkHsVGi9F1ta4CwJGG3f6QG",
-    "service": "WordPress/Shopify Website",
-    "tier": "Growth",
-    "amount_usd": 200,
-    "product_name": "WebSales \u2014 WordPress/Shopify Website (Growth)",
-    "payment_link_id": "plink_1UkHsWGi9F1ta4Cw1XVcwB1r",
-    "payment_link_url": "https://buy.stripe.com/00w14ngC8fHQdi20IM8N20x",
-    "redirect": "https://websales-chi.vercel.app/#book"
-  },
-  "wordpress_shopify_premium": {
-    "product_id": "prod_VlpXnpWFiydMdz",
-    "price_id": "price_1UkHsZGi9F1ta4Cw6R9poYCb",
-    "service": "WordPress/Shopify Website",
-    "tier": "Premium",
-    "amount_usd": 500,
-    "product_name": "WebSales \u2014 WordPress/Shopify Website (Premium)",
-    "payment_link_id": "plink_1UkHsaGi9F1ta4Cw02cBND79",
-    "payment_link_url": "https://buy.stripe.com/cNieVd5Xuanw6TE0IM8N20y",
-    "redirect": "https://websales-chi.vercel.app/#book"
-  },
-  "nextjs_starter": {
-    "product_id": "prod_VlpXa4TKuolBSE",
-    "price_id": "price_1UkHsbGi9F1ta4CwJx9oFcBV",
-    "service": "Next.js Website",
-    "tier": "Starter",
-    "amount_usd": 80,
-    "product_name": "WebSales \u2014 Next.js Website (Starter)",
-    "payment_link_id": "plink_1UkHscGi9F1ta4Cw8jpI9m0G",
-    "payment_link_url": "https://buy.stripe.com/fZu28r0Daanw5PAbnq8N20z",
-    "redirect": "https://websales-chi.vercel.app/#book"
-  },
-  "nextjs_growth": {
-    "product_id": "prod_VlpXWdpQHJaXAr",
-    "price_id": "price_1UkHseGi9F1ta4CwBs7SIFTM",
-    "service": "Next.js Website",
-    "tier": "Growth",
-    "amount_usd": 200,
-    "product_name": "WebSales \u2014 Next.js Website (Growth)",
-    "payment_link_id": "plink_1UkHsfGi9F1ta4CwQ8aXR2rX",
-    "payment_link_url": "https://buy.stripe.com/fZuaEXfy467g2Doajm8N20A",
-    "redirect": "https://websales-chi.vercel.app/#book"
-  },
-  "nextjs_premium": {
-    "product_id": "prod_VlpXEP9si7VTTC",
-    "price_id": "price_1UkHshGi9F1ta4CwglmINVlY",
-    "service": "Next.js Website",
-    "tier": "Premium",
-    "amount_usd": 500,
-    "product_name": "WebSales \u2014 Next.js Website (Premium)",
-    "payment_link_id": "plink_1UkHsjGi9F1ta4CwK2vRTH7R",
-    "payment_link_url": "https://buy.stripe.com/6oU7sL4TqeDM1zk3UY8N20B",
-    "redirect": "https://websales-chi.vercel.app/#book"
-  },
-  "saas_starter": {
-    "product_id": "prod_VlpXuV1BK46Bff",
-    "price_id": "price_1UkHslGi9F1ta4Cw9sssUh7R",
-    "service": "SaaS Website & Landing Page",
-    "tier": "Starter",
-    "amount_usd": 200,
-    "product_name": "WebSales \u2014 SaaS Website & Landing Page (Starter)",
-    "payment_link_id": "plink_1UkHsmGi9F1ta4CwIVHQIMtt",
-    "payment_link_url": "https://buy.stripe.com/eVq5kD85C3Z86TE9fi8N20C",
-    "redirect": "https://websales-chi.vercel.app/#book"
-  },
-  "saas_growth": {
-    "product_id": "prod_VlpXUeeE6pg9nU",
-    "price_id": "price_1UkHsoGi9F1ta4CwQRlrZjgm",
-    "service": "SaaS Website & Landing Page",
-    "tier": "Growth",
-    "amount_usd": 500,
-    "product_name": "WebSales \u2014 SaaS Website & Landing Page (Growth)",
-    "payment_link_id": "plink_1UkHspGi9F1ta4Cw6OR9h6gY",
-    "payment_link_url": "https://buy.stripe.com/dRm4gz4TqgLU2Dodvy8N20D",
-    "redirect": "https://websales-chi.vercel.app/#book"
-  },
-  "saas_premium": {
-    "product_id": "prod_VlpXk7WU8GtBIF",
-    "price_id": "price_1UkHsrGi9F1ta4CwAb8sGOEt",
-    "service": "SaaS Website & Landing Page",
-    "tier": "Premium",
-    "amount_usd": 1200,
-    "product_name": "WebSales \u2014 SaaS Website & Landing Page (Premium)",
-    "payment_link_id": "plink_1UkHstGi9F1ta4CwofGdtZTo",
-    "payment_link_url": "https://buy.stripe.com/5kQ9AT99G53c5PAcru8N20E",
-    "redirect": "https://websales-chi.vercel.app/#book"
-  },
-  "social_starter": {
-    "product_id": "prod_VlpX6HZy5rxYIn",
-    "price_id": "price_1UkHsvGi9F1ta4CwTdk2FUcr",
-    "service": "Social Media Marketing",
-    "tier": "Starter",
-    "amount_usd": 100,
-    "product_name": "WebSales \u2014 Social Media Marketing (Starter)",
-    "payment_link_id": "plink_1UkHswGi9F1ta4Cw1ch84bLb",
-    "payment_link_url": "https://buy.stripe.com/3cI6oHeu053cem64Z28N20F",
-    "redirect": "https://websales-chi.vercel.app/#book"
-  },
-  "social_growth": {
-    "product_id": "prod_VlpY2XTDDF8dK4",
-    "price_id": "price_1UkHsyGi9F1ta4CwJXszrF5p",
-    "service": "Social Media Marketing",
-    "tier": "Growth",
-    "amount_usd": 250,
-    "product_name": "WebSales \u2014 Social Media Marketing (Growth)",
-    "payment_link_id": "plink_1UkHszGi9F1ta4Cw9xG8MNFY",
-    "payment_link_url": "https://buy.stripe.com/8x228r99G3Z87XI4Z28N20G",
-    "redirect": "https://websales-chi.vercel.app/#book"
-  },
-  "social_premium": {
-    "product_id": "prod_VlpYXAbaYDkagm",
-    "price_id": "price_1UkHt1Gi9F1ta4CwvyOrkwUq",
-    "service": "Social Media Marketing",
-    "tier": "Premium",
-    "amount_usd": 450,
-    "product_name": "WebSales \u2014 Social Media Marketing (Premium)",
-    "payment_link_id": "plink_1UkHt2Gi9F1ta4CwbFmTCWIR",
-    "payment_link_url": "https://buy.stripe.com/cNibJ199G0MWfqafDG8N20H",
-    "redirect": "https://websales-chi.vercel.app/#book"
-  },
-  "_landing_page_100": {
-    "service": "Landing Page",
-    "tier": "Flat",
-    "amount_usd": 100,
-    "payment_link_url": "https://buy.stripe.com/fZu8wPadK67g1zk77a8N202",
-    "note": "Pre-existing link, reused \u2014 not recreated."
-  }
+    "wordpress_shopify_starter": {
+        "product_id": "prod_VlpXCGUwXvCTh1",
+        "price_id": "price_1UkHsSGi9F1ta4Cwz3R0OTwy",
+        "service": "WordPress/Shopify Website",
+        "tier": "Starter",
+        "amount_usd": 80,
+        "product_name": "WebSales \u2014 WordPress/Shopify Website (Starter)",
+        "payment_link_id": "plink_1UkHsTGi9F1ta4CwYcJcgNAT",
+        "payment_link_url": "https://buy.stripe.com/8x2cN54Tq8fo7XI1MQ8N20w",
+        "redirect": "https://websales-chi.vercel.app/#book"
+    },
+    "wordpress_shopify_growth": {
+        "product_id": "prod_VlpXm4mNciQrs8",
+        "price_id": "price_1UkHsVGi9F1ta4CwJGG3f6QG",
+        "service": "WordPress/Shopify Website",
+        "tier": "Growth",
+        "amount_usd": 200,
+        "product_name": "WebSales \u2014 WordPress/Shopify Website (Growth)",
+        "payment_link_id": "plink_1UkHsWGi9F1ta4Cw1XVcwB1r",
+        "payment_link_url": "https://buy.stripe.com/00w14ngC8fHQdi20IM8N20x",
+        "redirect": "https://websales-chi.vercel.app/#book"
+    },
+    "wordpress_shopify_premium": {
+        "product_id": "prod_VlpXnpWFiydMdz",
+        "price_id": "price_1UkHsZGi9F1ta4Cw6R9poYCb",
+        "service": "WordPress/Shopify Website",
+        "tier": "Premium",
+        "amount_usd": 500,
+        "product_name": "WebSales \u2014 WordPress/Shopify Website (Premium)",
+        "payment_link_id": "plink_1UkHsaGi9F1ta4Cw02cBND79",
+        "payment_link_url": "https://buy.stripe.com/cNieVd5Xuanw6TE0IM8N20y",
+        "redirect": "https://websales-chi.vercel.app/#book"
+    },
+    "saas_starter": {
+        "product_id": "prod_VlpXuV1BK46Bff",
+        "price_id": "price_1UkHslGi9F1ta4Cw9sssUh7R",
+        "service": "SaaS Website & Landing Page",
+        "tier": "Starter",
+        "amount_usd": 200,
+        "product_name": "WebSales \u2014 SaaS Website & Landing Page (Starter)",
+        "payment_link_id": "plink_1UkHsmGi9F1ta4CwIVHQIMtt",
+        "payment_link_url": "https://buy.stripe.com/eVq5kD85C3Z86TE9fi8N20C",
+        "redirect": "https://websales-chi.vercel.app/#book"
+    },
+    "saas_growth": {
+        "product_id": "prod_VlpXUeeE6pg9nU",
+        "price_id": "price_1UkHsoGi9F1ta4CwQRlrZjgm",
+        "service": "SaaS Website & Landing Page",
+        "tier": "Growth",
+        "amount_usd": 500,
+        "product_name": "WebSales \u2014 SaaS Website & Landing Page (Growth)",
+        "payment_link_id": "plink_1UkHspGi9F1ta4Cw6OR9h6gY",
+        "payment_link_url": "https://buy.stripe.com/dRm4gz4TqgLU2Dodvy8N20D",
+        "redirect": "https://websales-chi.vercel.app/#book"
+    },
+    "saas_premium": {
+        "product_id": "prod_VlpXk7WU8GtBIF",
+        "price_id": "price_1UkHsrGi9F1ta4CwAb8sGOEt",
+        "service": "SaaS Website & Landing Page",
+        "tier": "Premium",
+        "amount_usd": 1200,
+        "product_name": "WebSales \u2014 SaaS Website & Landing Page (Premium)",
+        "payment_link_id": "plink_1UkHstGi9F1ta4CwofGdtZTo",
+        "payment_link_url": "https://buy.stripe.com/5kQ9AT99G53c5PAcru8N20E",
+        "redirect": "https://websales-chi.vercel.app/#book"
+    },
+    "social_starter": {
+        "product_id": "prod_VlpX6HZy5rxYIn",
+        "price_id": "price_1UkHsvGi9F1ta4CwTdk2FUcr",
+        "service": "Social Media Marketing",
+        "tier": "Starter",
+        "amount_usd": 100,
+        "product_name": "WebSales \u2014 Social Media Marketing (Starter)",
+        "payment_link_id": "plink_1UkHswGi9F1ta4Cw1ch84bLb",
+        "payment_link_url": "https://buy.stripe.com/3cI6oHeu053cem64Z28N20F",
+        "redirect": "https://websales-chi.vercel.app/#book"
+    },
+    "social_growth": {
+        "product_id": "prod_VlpY2XTDDF8dK4",
+        "price_id": "price_1UkHsyGi9F1ta4CwJXszrF5p",
+        "service": "Social Media Marketing",
+        "tier": "Growth",
+        "amount_usd": 250,
+        "product_name": "WebSales \u2014 Social Media Marketing (Growth)",
+        "payment_link_id": "plink_1UkHszGi9F1ta4Cw9xG8MNFY",
+        "payment_link_url": "https://buy.stripe.com/8x228r99G3Z87XI4Z28N20G",
+        "redirect": "https://websales-chi.vercel.app/#book"
+    },
+    "social_premium": {
+        "product_id": "prod_VlpYXAbaYDkagm",
+        "price_id": "price_1UkHt1Gi9F1ta4CwvyOrkwUq",
+        "service": "Social Media Marketing",
+        "tier": "Premium",
+        "amount_usd": 450,
+        "product_name": "WebSales \u2014 Social Media Marketing (Premium)",
+        "payment_link_id": "plink_1UkHt2Gi9F1ta4CwbFmTCWIR",
+        "payment_link_url": "https://buy.stripe.com/cNibJ199G0MWfqafDG8N20H",
+        "redirect": "https://websales-chi.vercel.app/#book"
+    },
+    "_landing_page_100": {
+        "service": "Landing Page",
+        "tier": "Flat",
+        "amount_usd": 100,
+        "payment_link_url": "https://buy.stripe.com/fZu8wPadK67g1zk77a8N202",
+        "note": "Pre-existing link, reused \u2014 not recreated."
+    },
+    "nextjs_signature": {
+        "product_id": "prod_Vms1dSrFHMIJKj",
+        "service": "High-End Next.js Website",
+        "product_name": "High-End Next.js Website",
+        "redirect": "https://websales.jaysmoneyguides.com/#book",
+        "price_id": "price_1UlIHPGi9F1ta4CwpFdrLrdS",
+        "tier": "Signature",
+        "amount_usd": 300,
+        "payment_link_id": "plink_1UlIHgGi9F1ta4CwnTbFExXt",
+        "payment_link_url": "https://buy.stripe.com/6oU5kD1He53ca5QezC8N20I"
+    },
+    "nextjs_business": {
+        "product_id": "prod_Vms1dSrFHMIJKj",
+        "service": "High-End Next.js Website",
+        "product_name": "High-End Next.js Website",
+        "redirect": "https://websales.jaysmoneyguides.com/#book",
+        "price_id": "price_1UlIHRGi9F1ta4CwH0bOJnAX",
+        "tier": "Business",
+        "amount_usd": 750,
+        "payment_link_id": "plink_1UlIHiGi9F1ta4Cwxy7YoRyy",
+        "payment_link_url": "https://buy.stripe.com/5kQ14nbhO9jsb9Udvy8N20J"
+    },
+    "nextjs_flagship": {
+        "product_id": "prod_Vms1dSrFHMIJKj",
+        "service": "High-End Next.js Website",
+        "product_name": "High-End Next.js Website",
+        "redirect": "https://websales.jaysmoneyguides.com/#book",
+        "price_id": "price_1UlIHSGi9F1ta4Cwr14qHVey",
+        "tier": "Flagship",
+        "amount_usd": 1500,
+        "payment_link_id": "plink_1UlIHjGi9F1ta4CwSbd2xABT",
+        "payment_link_url": "https://buy.stripe.com/9B6cN599G53c0vg6368N20K"
+    }
 }
