@@ -103,6 +103,16 @@
   .lock-note{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:10px;padding:9px 12px;font-size:.85rem;font-weight:600}
   footer.site{padding:18px 20px;text-align:center;color:#8fa5c4;background:var(--navy-2);font-size:.88rem}
   .hidden{display:none !important}
+  .welcome-card{margin:14px 14px 0;background:linear-gradient(120deg,#eef4ff,#f5f0ff);border:1px solid #c7d7fb;border-radius:14px;padding:14px 16px;font-size:.93rem;line-height:1.55;color:var(--ink)}
+  .welcome-card b{color:var(--navy)}
+  /* embed mode (inside the popup widget) */
+  body.embed{background:transparent}
+  body.embed header.site, body.embed footer.site{display:none}
+  body.embed .wrap{padding:8px;max-width:none;height:100vh}
+  body.embed .room-head{margin-bottom:8px}
+  body.embed .room-head h1{font-size:1.08rem}
+  body.embed .chat-card{background:rgba(255,255,255,.96)}
+  body.embed .layout{overflow-y:auto;padding-bottom:8px}
 </style>
 </head>
 <body>
@@ -197,6 +207,7 @@
   <div class="layout">
     <div class="chat-card">
       <div class="announce-bar" id="announce-bar"></div>
+      <div class="welcome-card">👋 <b>Welcome to WebSales live chat!</b> This room is for quick questions about websites, packages and booking a project. Chats here are temporary — recent messages only — so for a quote in writing, use the <a href="index.html#book" target="_top">booking form</a> or email <b>jaysmoneyguides@zohomail.com</b>. Say hello — if Jay's online (look for the red ADMIN name), he usually jumps in.</div>
       <div class="messages" id="messages"><p class="sysmsg">Loading the room…</p></div>
       <div class="emoji-panel" id="emoji-panel"></div>
       <div class="composer">
@@ -226,7 +237,7 @@
       </div>
       <div class="side-card">
         <h2>📜 Room rules</h2>
-        <p class="note">1. Be respectful. 2. No spam or flooding. 3. Profanity is auto-censored. 4. Admin decisions are final. Accounts and guests are all listed by name while they're in the room.</p>
+        <p class="note">1. This room is for WebSales questions — websites, packages, booking. 2. Be respectful. 3. No spam or flooding. 4. Profanity is auto-censored. 5. Messages are temporary — only the last 24 hours show. Accounts and guests are all listed by name while they're in the room.</p>
       </div>
     </aside>
   </div>
@@ -547,6 +558,8 @@ function listenMessages(){
 }
 function renderMsg(doc){
   var d = doc.data(); if(d.type === "announce") return;
+  // temporary room: only the last 24 hours of chat are shown
+  if(d.ts && d.ts.toMillis && Date.now() - d.ts.toMillis() > 24 * 3600 * 1000) return;
   var wrap = document.createElement("div"); wrap.className = "msg" + (me && d.uid === me.uid ? " mine" : "");
   var av = document.createElement("span"); av.className = "avatar" + (d.role === "admin" ? " admin" : d.premium ? " premium" : ""); av.textContent = d.avatar || "😀";
   var bubble = document.createElement("div"); bubble.className = "bubble";
@@ -667,6 +680,7 @@ $("btn-clear-chat").addEventListener("click", function(){
 });
 
 /* ---------- boot ---------- */
+if(/[?&]embed=1/.test(location.search) || window.self !== window.top) document.body.classList.add("embed");
 loadDraft();
 buildPickers();
 onSignedOut();
