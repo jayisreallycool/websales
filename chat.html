@@ -351,16 +351,15 @@ $("btn-guest").addEventListener("click", function(){
   var name = $("guest-name").value.trim();
   if(name.length < 2){ authError("Pick a display name of at least 2 characters."); return; }
   authError("");
-  auth.signInAnonymously().then(function(){
-    draft.name = censor(name); savePrefs(draft);
-  }).catch(function(e){ authError(friendlyErr(e)); });
+  draft.name = censor(name); savePrefs(draft); // save BEFORE sign-in so the room sees the name immediately
+  auth.signInAnonymously().catch(function(e){ authError(friendlyErr(e)); });
 });
 $("btn-signup").addEventListener("click", function(){
   var email = $("acc-email").value.trim(), pass = $("acc-pass").value, name = $("acc-name").value.trim();
   if(name.length < 2){ authError("Add a display name so the room knows you."); return; }
   authError("");
+  draft.name = censor(name); savePrefs(draft); // save BEFORE sign-up so the name registers at once
   auth.createUserWithEmailAndPassword(email, pass).then(function(cred){
-    draft.name = censor(name); savePrefs(draft);
     return cred.user.updateProfile({ displayName: draft.name });
   }).catch(function(e){ authError(friendlyErr(e)); });
 });
