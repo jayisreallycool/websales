@@ -1,20 +1,18 @@
-WebSales Chatroom — Firestore security rules
-=============================================
-If the chatroom says sign-in methods are off or messages won't send, the
-Firebase project needs these rules (one-time, 2 minutes):
+WebSales Chatroom — Firestore security rules (MERGE — do NOT replace)
+======================================================================
+IMPORTANT: the project's Firestore rules already protect the live store
+(ebooks, orders, users, subscribers, etc. — published Dec 1, 2026).
+NEVER replace the whole rules file. MERGE the chat blocks below INTO the
+existing ruleset, inside the existing
+  match /databases/{database}/documents { ... }
+block, alongside the existing match rules. Keep every existing rule and
+the existing isAdmin() function exactly as they are.
 
-1. Go to https://console.firebase.google.com/project/jaysmoneyguides/firestore/rules
-2. Replace everything in the editor with the rules below.
-3. Click Publish.
-Also enable sign-in methods (one-time):
-4. https://console.firebase.google.com/project/jaysmoneyguides/authentication/providers
-5. Turn ON "Anonymous" and "Email/Password".
+Sign-in methods (one-time, done 2026-12-12): Anonymous ON,
+Email/Password ON — https://console.firebase.google.com/project/jaysmoneyguides/authentication/providers
 
------ RULES -----
-rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    function isAdmin() {
+----- ADD these helper functions (next to the existing isAdmin) -----
+    function chatAdmin() {
       return request.auth != null && request.auth.token.email in
         ['jaysmoneyguides@zohomail.com', 'jayisreallycool@gmail.com'];
     }
@@ -22,36 +20,36 @@ service cloud.firestore {
     function notBanned() {
       return !exists(/databases/$(database)/documents/ws_chat_bans/$(request.auth.uid));
     }
+
+----- ADD these match blocks (inside the documents match) -----
     match /ws_chat_messages/{id} {
       allow read: if true;
       allow create: if signedIn() && notBanned()
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.text is string && request.resource.data.text.size() <= 600
         && request.resource.data.type in ['text', 'image', 'announce']
-        && (request.resource.data.type != 'announce' || isAdmin())
-        && (request.resource.data.role != 'admin' || isAdmin());
+        && (request.resource.data.type != 'announce' || chatAdmin())
+        && (request.resource.data.role != 'admin' || chatAdmin());
       allow update: if false;
-      allow delete: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow delete: if chatAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
     }
     match /ws_chat_presence/{uid} {
       allow read: if true;
-      allow write: if isAdmin() || (signedIn() && request.auth.uid == uid);
+      allow write: if chatAdmin() || (signedIn() && request.auth.uid == uid);
     }
     match /ws_chat_bans/{uid} {
       allow read: if signedIn();
-      allow write: if isAdmin();
+      allow write: if chatAdmin();
     }
     match /ws_chat_mutes/{uid} {
       allow read: if signedIn();
-      allow write: if isAdmin();
+      allow write: if chatAdmin();
     }
     match /ws_chat_kicks/{uid} {
       allow read: if signedIn();
-      allow write: if isAdmin();
+      allow write: if chatAdmin();
     }
     match /ws_chat_meta/{doc} {
       allow read: if true;
-      allow write: if isAdmin();
+      allow write: if chatAdmin();
     }
-  }
-}
