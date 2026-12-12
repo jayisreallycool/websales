@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live Community Chat — WebSales by Jay Lopez</title>
+<meta name="description" content="Chat live with Jay Lopez and the WebSales community. Ask about websites, packages and getting your business online.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://websales.jaysmoneyguides.com/chat.html">
+<style>
+  :root{
+    --navy:#101827; --navy-2:#0b1220; --charcoal:#172033; --ink:#1c2735; --body:#F6F8FB; --line:#E9EEF4;
+    --accent:#2563eb; --accent-2:#7c3aed; --red:#dc2626; --gold:#f59e0b; --ok:#16a34a;
+    --shadow-lg:0 18px 40px rgba(16,24,39,.14);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--body);color:var(--ink);display:flex;flex-direction:column}
+  a{color:var(--accent)}
+  header.site{background:linear-gradient(150deg,var(--navy),var(--charcoal));color:#fff;padding:14px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  header.site .brand{font-weight:800;font-size:1.15rem;letter-spacing:-.01em;color:#fff;text-decoration:none}
+  header.site .brand span{background:linear-gradient(90deg,#60a5fa,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+  header.site nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+  header.site nav a{color:#dbe5f3;font-weight:600;font-size:.92rem;padding:9px 12px;border-radius:8px;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+  header.site nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+  .wrap{flex:1;display:flex;flex-direction:column;max-width:1180px;width:100%;margin:0 auto;padding:16px;width:100%}
+  .room-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+  .room-head h1{font-size:1.45rem;margin:0;color:var(--navy);letter-spacing:-.02em}
+  .pill{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.85rem;font-weight:700;color:var(--navy)}
+  .pill .dot{width:9px;height:9px;border-radius:50%;background:var(--ok)}
+  .spacer{flex:1}
+  button,.btn{font:inherit;font-weight:700;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--navy);padding:9px 14px;cursor:pointer;min-height:42px}
+  button:hover,.btn:hover{border-color:#c9d6ea}
+  .btn.primary{background:linear-gradient(120deg,var(--accent),var(--accent-2));color:#fff;border:none}
+  .btn.danger{background:var(--red);color:#fff;border:none}
+  .btn.gold{background:linear-gradient(120deg,#f59e0b,#f97316);color:#fff;border:none}
+  .btn.small{padding:5px 10px;min-height:34px;font-size:.83rem;border-radius:8px}
+  .btn[disabled]{opacity:.5;cursor:not-allowed}
+  .layout{flex:1;display:grid;grid-template-columns:1fr 288px;gap:14px;min-height:0}
+  @media (max-width:860px){.layout{grid-template-columns:1fr}.sidebar{order:2}}
+  .chat-card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-lg);display:flex;flex-direction:column;min-height:420px;overflow:hidden}
+  .announce-bar{display:none;background:linear-gradient(120deg,#fef3c7,#fde68a);color:#92400e;font-weight:700;padding:9px 14px;font-size:.92rem;border-bottom:1px solid #fcd34d}
+  .announce-bar.show{display:block}
+  .messages{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:linear-gradient(180deg,#fff, #fbfcfe)}
+  .msg{display:flex;gap:10px;align-items:flex-start}
+  .avatar{flex:0 0 auto;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.25rem;background:#eef2f9;border:2px solid #dbe5f3;overflow:hidden}
+  .avatar.premium{border-color:var(--gold);box-shadow:0 0 0 2px #fde68a}
+  .avatar.admin{border-color:var(--red)}
+  .msg .bubble{max-width:78%;background:#f3f6fb;border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:8px 12px}
+  .msg.mine{flex-direction:row-reverse}
+  .msg.mine .bubble{background:#e8effe;border-color:#c7d7fb;border-radius:14px 4px 14px 14px}
+  .msg .meta{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+  .msg .name{font-weight:800;font-size:.88rem}
+  .msg .name.admin{color:var(--red)}
+  .badge{font-size:.66rem;font-weight:800;letter-spacing:.06em;padding:2px 7px;border-radius:999px;vertical-align:middle}
+  .badge.admin{background:var(--red);color:#fff}
+  .badge.premium{background:linear-gradient(120deg,#f59e0b,#f97316);color:#fff}
+  .badge.guest{background:#e2e8f0;color:#475569}
+  .msg .time{font-size:.72rem;color:#8fa0b8}
+  .msg .text{white-space:pre-wrap;word-break:break-word;line-height:1.45}
+  .msg .text.s-sm{font-size:.86rem}.msg .text.s-md{font-size:.97rem}.msg .text.s-lg{font-size:1.1rem}.msg .text.s-xl{font-size:1.26rem}
+  .msg img.chat-img{max-width:320px;width:100%;border-radius:10px;margin-top:6px;display:block}
+  .msg .del{visibility:hidden;background:none;border:none;color:#b91c1c;font-size:.8rem;min-height:28px;padding:2px 6px}
+  .msg:hover .del{visibility:visible}
+  .sysmsg{text-align:center;color:#7c8aa5;font-size:.82rem;font-weight:600}
+  .composer{border-top:1px solid var(--line);padding:12px;background:#fff}
+  .composer .row{display:flex;gap:8px;align-items:flex-end}
+  .composer textarea{flex:1;font:inherit;resize:none;border:2px solid var(--line);border-radius:12px;padding:11px 12px;min-height:46px;max-height:120px}
+  .composer textarea:focus{outline:none;border-color:var(--accent)}
+  .composer .hint{display:flex;justify-content:space-between;font-size:.75rem;color:#8fa0b8;margin-top:6px}
+  .emoji-panel{display:none;flex-wrap:wrap;gap:2px;padding:10px;border-top:1px solid var(--line);background:#fbfcfe;max-height:170px;overflow-y:auto}
+  .emoji-panel.show{display:flex}
+  .emoji-panel button{font-size:1.3rem;background:none;border:none;min-height:38px;width:38px;padding:2px;border-radius:8px}
+  .emoji-panel button:hover{background:#eef2f9}
+  .sidebar{display:flex;flex-direction:column;gap:14px;min-height:0}
+  .side-card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-lg);padding:16px}
+  .side-card h2{margin:0 0 10px;font-size:1rem;color:var(--navy)}
+  .user-list{display:flex;flex-direction:column;gap:8px;max-height:300px;overflow-y:auto}
+  .user-row{display:flex;align-items:center;gap:9px;font-size:.92rem}
+  .user-row .avatar{width:30px;height:30px;font-size:1rem}
+  .user-row .u-name{font-weight:700}
+  .user-row .u-name.admin{color:var(--red)}
+  .field{margin-bottom:12px}
+  .field label{display:block;font-weight:800;color:var(--navy);font-size:.9rem;margin-bottom:6px}
+  .field input[type=text],.field input[type=email],.field input[type=password],.field select{width:100%;font:inherit;padding:10px 12px;border:2px solid var(--line);border-radius:10px}
+  .swatches{display:flex;gap:7px;flex-wrap:wrap}
+  .swatch{width:32px;height:32px;border-radius:50%;border:3px solid transparent;cursor:pointer;padding:0;min-height:32px}
+  .swatch[aria-pressed="true"]{border-color:var(--navy)}
+  .swatch.locked{opacity:.35}
+  .avatar-grid{display:flex;gap:6px;flex-wrap:wrap}
+  .avatar-grid button{font-size:1.25rem;width:42px;height:42px;min-height:42px;padding:2px;border-radius:50%}
+  .avatar-grid button[aria-pressed="true"]{border-color:var(--accent);background:#e8effe}
+  .drawer{display:none;border:2px dashed #c7d7fb;background:#fbfcff;border-radius:14px;padding:14px;margin-bottom:14px}
+  .drawer.show{display:block}
+  .drawer h2{margin:0 0 8px;font-size:1.05rem;color:var(--navy)}
+  .auth-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:700px){.auth-grid{grid-template-columns:1fr}}
+  .note{font-size:.85rem;color:#64748b;line-height:1.5}
+  .err{color:var(--red);font-weight:700;font-size:.88rem;min-height:1.1em}
+  .ok{color:var(--ok);font-weight:700;font-size:.88rem}
+  .admin-actions{display:flex;gap:5px;flex-wrap:wrap;margin-left:auto}
+  .admin-actions .btn{padding:3px 8px;min-height:28px;font-size:.72rem}
+  .lock-note{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:10px;padding:9px 12px;font-size:.85rem;font-weight:600}
+  footer.site{padding:18px 20px;text-align:center;color:#8fa5c4;background:var(--navy-2);font-size:.88rem}
+  .hidden{display:none !important}
+</style>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="index.html">Web<span>Sales</span> by Jay Lopez</a>
+  <nav aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="index.html#packages">Packages</a>
+    <a href="chat.html">Live Chat</a>
+    <a href="faq.html">FAQ</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<div class="wrap">
+  <div class="room-head">
+    <h1>💬 Community Chatroom</h1>
+    <span class="pill"><span class="dot"></span><span id="online-count">0 online</span></span>
+    <span class="pill" id="me-pill">Not signed in</span>
+    <span class="spacer"></span>
+    <button id="btn-customize" class="btn">🎨 Customize</button>
+    <button id="btn-admin" class="btn danger hidden">🛡️ Admin Console</button>
+    <button id="btn-signout" class="btn hidden">Sign out</button>
+  </div>
+
+  <!-- AUTH -->
+  <div id="auth-drawer" class="drawer show">
+    <h2>Join the chat</h2>
+    <div class="auth-grid">
+      <div>
+        <div class="field"><label for="guest-name">Chat as a guest</label>
+        <input type="text" id="guest-name" maxlength="24" placeholder="Pick a display name"></div>
+        <button id="btn-guest" class="btn primary">Join as guest</button>
+        <p class="note">Guests can chat right away. Your name shows with a “Guest” tag.</p>
+      </div>
+      <div>
+        <div class="field"><label for="acc-email">Account email</label>
+        <input type="email" id="acc-email" placeholder="you@email.com" autocomplete="email"></div>
+        <div class="field"><label for="acc-pass">Password</label>
+        <input type="password" id="acc-pass" placeholder="Password" autocomplete="current-password"></div>
+        <div class="field"><label for="acc-name">Display name (new accounts)</label>
+        <input type="text" id="acc-name" maxlength="24" placeholder="Your chat name"></div>
+        <button id="btn-signin" class="btn">Sign in</button>
+        <button id="btn-signup" class="btn gold">Create account</button>
+        <p class="note">Accounts keep your name, avatar and Premium status across visits.</p>
+      </div>
+    </div>
+    <p class="err" id="auth-err"></p>
+  </div>
+
+  <!-- CUSTOMIZE -->
+  <div id="custom-drawer" class="drawer">
+    <h2>🎨 Customize your experience</h2>
+    <div class="auth-grid">
+      <div>
+        <div class="field"><label>Avatar</label><div class="avatar-grid" id="avatar-grid"></div></div>
+        <div class="field"><label for="set-name">Display name</label>
+        <input type="text" id="set-name" maxlength="24"></div>
+      </div>
+      <div>
+        <div class="field"><label>Your text color</label><div class="swatches" id="color-swatches"></div>
+        <p class="note" id="color-note">Bright colors are a Premium perk.</p></div>
+        <div class="field"><label for="set-size">Text size</label>
+        <select id="set-size">
+          <option value="s-sm">Small</option>
+          <option value="s-md">Medium</option>
+          <option value="s-lg">Large</option>
+          <option value="s-xl">Extra large (Premium)</option>
+        </select></div>
+        <button id="btn-save-profile" class="btn primary">Save my look</button>
+        <p class="ok" id="profile-ok"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN CONSOLE -->
+  <div id="admin-drawer" class="drawer">
+    <h2>🛡️ Admin Console — chatroom management</h2>
+    <p class="note">You are signed in as admin. Your name appears in <b style="color:var(--red)">red</b> everywhere. From here you can moderate messages, mute, ban, kick, grant Premium, post announcements and clear the room.</p>
+    <div class="field"><label for="announce-text">📣 Announcement (pinned at the top of the room)</label>
+    <input type="text" id="announce-text" maxlength="200" placeholder="e.g. Office hours today 3–5 PM PT — ask me anything about websites"></div>
+    <button id="btn-announce" class="btn gold">Post announcement</button>
+    <button id="btn-clear-announce" class="btn">Clear announcement</button>
+    <button id="btn-clear-chat" class="btn danger">🧹 Clear all messages</button>
+    <p class="ok" id="admin-ok"></p>
+    <h2 style="margin-top:16px">People in the room</h2>
+    <div id="admin-user-list" class="user-list"></div>
+    <h2 style="margin-top:16px">Banned users</h2>
+    <div id="ban-list" class="user-list"></div>
+  </div>
+
+  <div class="layout">
+    <div class="chat-card">
+      <div class="announce-bar" id="announce-bar"></div>
+      <div class="messages" id="messages"><p class="sysmsg">Loading the room…</p></div>
+      <div class="emoji-panel" id="emoji-panel"></div>
+      <div class="composer">
+        <div class="row">
+          <button id="btn-emoji" title="Emoji" aria-label="Emoji picker">😀</button>
+          <button id="btn-image" title="Generate an AI picture (Premium)" aria-label="Generate an AI picture">🖼️</button>
+          <textarea id="composer-input" rows="1" maxlength="500" placeholder="Sign in above to chat…"></textarea>
+          <button id="btn-send" class="btn primary">Send</button>
+        </div>
+        <div class="hint"><span id="composer-hint">Be kind. Profanity is auto-filtered. Spam gets removed.</span><span id="char-count">0/500</span></div>
+        <div id="image-row" class="hidden" style="margin-top:8px;display:flex;gap:8px">
+          <input type="text" id="image-prompt" maxlength="120" placeholder="Describe the picture — e.g. a red sports car at sunset" style="flex:1;font:inherit;padding:10px 12px;border:2px solid var(--line);border-radius:10px">
+          <button id="btn-gen-image" class="btn gold">✨ Generate &amp; post</button>
+        </div>
+        <p class="err" id="composer-err"></p>
+      </div>
+    </div>
+
+    <aside class="sidebar">
+      <div class="side-card">
+        <h2>🟢 Who's here</h2>
+        <div class="user-list" id="user-list"><p class="note">Loading…</p></div>
+      </div>
+      <div class="side-card">
+        <h2>⭐ Premium</h2>
+        <p class="note">Premium members get bright text colors, extra-large text, a gold avatar ring and <b>AI picture generation</b> in chat. Jay grants Premium from the Admin Console — say hello in the room and ask.</p>
+      </div>
+      <div class="side-card">
+        <h2>📜 Room rules</h2>
+        <p class="note">1. Be respectful. 2. No spam or flooding. 3. Profanity is auto-censored. 4. Admin decisions are final. Accounts and guests are all listed by name while they're in the room.</p>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="site">WebSales by Jay Lopez · <a href="index.html" style="color:#dbe5f3">Home</a> · <a href="contact.html" style="color:#dbe5f3">Contact</a> · Questions? Email jaysmoneyguides@zohomail.com</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+"use strict";
+/* ============ WebSales Community Chatroom ============ */
+var ADMIN_EMAILS = ["jaysmoneyguides@zohomail.com", "jayisreallycool@gmail.com"];
+var FREE_COLORS = ["#1c2735", "#2563eb", "#16a34a", "#9333ea", "#b45309", "#0f766e"];
+var PREMIUM_COLORS = ["#dc2626", "#ea580c", "#d97706", "#059669", "#0891b2", "#4f46e5", "#c026d3", "#db2777", "#65a30d", "#7c3aed"];
+var AVATARS = ["😀","😎","🚀","🦊","🐱","🐶","🦁","🐼","🤖","👾","🎮","🎨","🎵","⚡","🔥","🌟","🍕","🏆","💎","🦄","🐸","🎧","📚","💻"];
+var EMOJIS = ["😀","😁","😂","🤣","😊","😍","😎","🤩","😜","🤔","👍","👎","👏","🙏","💪","🔥","⭐","🌟","✨","🎉","🎊","🏆","💯","❤️","💙","💚","💜","🖤","😴","🤯","🥳","😇","🙂","😉","😋","🤗","🤫","👀","💬","📣","🚀","💡","💰","🛒","📈","🎯","🎮","🎨","🎵","⚽","🏀","🍕","☕","🌮","🍩","🐶","🐱","🦊","🦄","🌈","☀️","🌙","⚡","❄️","🌊","🏖️","🏠","🚗","✈️","📱","💻","⌚","🎁","✅","❌","❓","❗","👋","🤝","✌️","🤟","👊","🙌","👑","💎","🔒","🔑","🛡️","⏰","📌","📎","✏️","📚","🔍","🎬","📸","🎤","🎧","🏅","🥇","🎲","🧩","🚀"];
+var BAD_WORDS = ["fuck","shit","bitch","asshole","bastard","damn","dick","pussy","whore","slut","nigger","nigga","faggot","retard","cunt","porn","xxx","sex","penis","vagina","boobs","rape","kill yourself","kys"];
+function censor(t){
+  var out = t;
+  BAD_WORDS.forEach(function(w){
+    var re = new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
+    out = out.replace(re, function(m){ return "*".repeat(Math.max(3, m.length)); });
+  });
+  return out;
+}
+function $(id){ return document.getElementById(id); }
+function esc(s){ var d = document.createElement("div"); d.textContent = s == null ? "" : String(s); return d.innerHTML; }
+function fmtTime(ts){
+  if(!ts) return "";
+  var d = ts.toDate ? ts.toDate() : new Date(ts);
+  return d.toLocaleTimeString([], {hour:"numeric", minute:"2-digit"});
+}
+
+firebase.initializeApp(window.WS_FIREBASE_CONFIG);
+var auth = firebase.auth();
+var db = firebase.firestore();
+var MSG = db.collection("ws_chat_messages");
+var PRES = db.collection("ws_chat_presence");
+var BANS = db.collection("ws_chat_bans");
+var MUTES = db.collection("ws_chat_mutes");
+var KICKS = db.collection("ws_chat_kicks");
+var META = db.collection("ws_chat_meta").doc("premium");
+
+var me = null;            // {uid,name,email,guest,admin,premium,avatar,color,size}
+var premiumUids = [];
+var lastSendAt = 0, lastText = "", sameCount = 0, lastImageAt = 0;
+var mySessionStart = Date.now();
+var unsub = [];
+
+function isAdminEmail(e){ return !!e && ADMIN_EMAILS.indexOf(e.toLowerCase()) !== -1; }
+function myPrefs(){
+  try { return JSON.parse(localStorage.getItem("ws_chat_prefs") || "{}"); } catch(e){ return {}; }
+}
+function savePrefs(p){ try { localStorage.setItem("ws_chat_prefs", JSON.stringify(p)); } catch(e){} }
+
+/* ---------- profile / customize UI ---------- */
+function buildPickers(){
+  var ag = $("avatar-grid"); ag.innerHTML = "";
+  AVATARS.forEach(function(a){
+    var b = document.createElement("button"); b.type = "button"; b.textContent = a;
+    b.setAttribute("aria-pressed", me && me.avatar === a ? "true" : "false");
+    b.addEventListener("click", function(){ draft.avatar = a; markPickers(); });
+    ag.appendChild(b);
+  });
+  var sw = $("color-swatches"); sw.innerHTML = "";
+  FREE_COLORS.concat(PREMIUM_COLORS).forEach(function(c){
+    var premiumColor = PREMIUM_COLORS.indexOf(c) !== -1;
+    var b = document.createElement("button"); b.type = "button"; b.className = "swatch" + (premiumColor && !(me && me.premium) ? " locked" : "");
+    b.style.background = c; b.title = premiumColor ? c + " (Premium)" : c;
+    b.setAttribute("aria-pressed", draft.color === c ? "true" : "false");
+    b.addEventListener("click", function(){
+      if(premiumColor && !(me && me.premium)){ $("color-note").textContent = "That color is Premium — ask Jay in the room to unlock it for you."; return; }
+      draft.color = c; markPickers();
+    });
+    sw.appendChild(b);
+  });
+  var ep = $("emoji-panel"); ep.innerHTML = "";
+  EMOJIS.forEach(function(e){
+    var b = document.createElement("button"); b.type = "button"; b.textContent = e;
+    b.addEventListener("click", function(){ insertAtCursor($("composer-input"), e); $("composer-input").focus(); });
+    ep.appendChild(b);
+  });
+}
+function markPickers(){
+  Array.prototype.forEach.call($("avatar-grid").children, function(b){ b.setAttribute("aria-pressed", b.textContent === draft.avatar ? "true" : "false"); });
+  Array.prototype.forEach.call($("color-swatches").children, function(b){ b.setAttribute("aria-pressed", b.style.background && draft.color ? (rgbToHex(b.style.background) === draft.color ? "true" : "false") : "false"); });
+}
+function rgbToHex(rgb){
+  var m = /(\d+),\s*(\d+),\s*(\d+)/.exec(rgb || ""); if(!m) return rgb;
+  return "#" + [m[1], m[2], m[3]].map(function(n){ return ("0" + Number(n).toString(16)).slice(-2); }).join("");
+}
+var draft = { avatar: "😀", color: FREE_COLORS[0], size: "s-md", name: "" };
+function loadDraft(){
+  var p = myPrefs();
+  draft.avatar = p.avatar || "😀"; draft.color = p.color || FREE_COLORS[0];
+  draft.size = p.size || "s-md"; draft.name = p.name || "";
+  $("set-name").value = draft.name; $("set-size").value = draft.size;
+}
+function insertAtCursor(el, text){
+  var s = el.selectionStart || el.value.length, e = el.selectionEnd || el.value.length;
+  el.value = el.value.slice(0, s) + text + el.value.slice(e);
+  el.selectionStart = el.selectionEnd = s + text.length;
+  updateCount();
+}
+function updateCount(){ $("char-count").textContent = $("composer-input").value.length + "/500"; }
+
+/* ---------- auth ---------- */
+function authError(msg){ $("auth-err").textContent = msg || ""; }
+function friendlyErr(e){
+  var c = (e && e.code) || "";
+  if(c.indexOf("operation-not-allowed") !== -1) return "Sign-in methods are not switched on for this chat yet — Jay has a one-time setup step to finish. Guest chat may still work once he enables it.";
+  if(c === "auth/weak-password") return "Password should be at least 6 characters.";
+  if(c === "auth/email-already-in-use") return "That email already has an account — use Sign in.";
+  if(c === "auth/invalid-credential" || c === "auth/wrong-password" || c === "auth/user-not-found") return "Email or password not recognized.";
+  if(c === "auth/invalid-email") return "That email address doesn't look right.";
+  return (e && e.message) || "Something went wrong — try again.";
+}
+$("btn-guest").addEventListener("click", function(){
+  var name = $("guest-name").value.trim();
+  if(name.length < 2){ authError("Pick a display name of at least 2 characters."); return; }
+  authError("");
+  auth.signInAnonymously().then(function(){
+    draft.name = censor(name); savePrefs(draft);
+  }).catch(function(e){ authError(friendlyErr(e)); });
+});
+$("btn-signup").addEventListener("click", function(){
+  var email = $("acc-email").value.trim(), pass = $("acc-pass").value, name = $("acc-name").value.trim();
+  if(name.length < 2){ authError("Add a display name so the room knows you."); return; }
+  authError("");
+  auth.createUserWithEmailAndPassword(email, pass).then(function(cred){
+    draft.name = censor(name); savePrefs(draft);
+    return cred.user.updateProfile({ displayName: draft.name });
+  }).catch(function(e){ authError(friendlyErr(e)); });
+});
+$("btn-signin").addEventListener("click", function(){
+  authError("");
+  auth.signInWithEmailAndPassword($("acc-email").value.trim(), $("acc-pass").value)
+    .catch(function(e){ authError(friendlyErr(e)); });
+});
+$("btn-signout").addEventListener("click", function(){
+  if(me) PRES.doc(me.uid).delete().catch(function(){});
+  auth.signOut();
+});
+
+auth.onAuthStateChanged(function(user){
+  unsub.forEach(function(u){ try{u();}catch(e){} }); unsub = [];
+  if(!user){ me = null; onSignedOut(); return; }
+  var prefs = myPrefs();
+  me = {
+    uid: user.uid,
+    email: user.email || "",
+    guest: user.isAnonymous,
+    name: censor(user.displayName || prefs.name || (user.isAnonymous ? "Guest" : "Member")),
+    avatar: prefs.avatar || "😀",
+    color: prefs.color || FREE_COLORS[0],
+    size: prefs.size || "s-md",
+    admin: isAdminEmail(user.email),
+    premium: false
+  };
+  if(me.admin) me.premium = true;
+  BANS.doc(me.uid).get().then(function(snap){
+    if(snap.exists && !me.admin){ showBanned(); return; }
+    startRoom();
+  }).catch(function(){ startRoom(); });
+  // live ban / kick watch on my own docs
+  unsub.push(BANS.doc(me.uid).onSnapshot(function(snap){ if(snap.exists && me && !me.admin) showBanned(); }));
+  unsub.push(KICKS.doc(me.uid).onSnapshot(function(snap){
+    if(snap.exists && me && !me.admin){
+      var t = snap.data().ts && snap.data().ts.toMillis ? snap.data().ts.toMillis() : 0;
+      if(t > mySessionStart){ alert("You were removed from the room by the admin."); auth.signOut(); }
+    }
+  }));
+});
+function showBanned(){
+  $("messages").innerHTML = "";
+  var p = document.createElement("p"); p.className = "sysmsg";
+  p.textContent = "🚫 This account is banned from the chatroom. If you think that's a mistake, email jaysmoneyguides@zohomail.com.";
+  $("messages").appendChild(p);
+  $("composer-input").disabled = true; $("btn-send").disabled = true;
+}
+function onSignedOut(){
+  $("auth-drawer").classList.add("show");
+  $("btn-signout").classList.add("hidden");
+  $("btn-admin").classList.add("hidden");
+  $("me-pill").textContent = "Not signed in";
+  $("composer-input").placeholder = "Sign in above to chat…";
+  $("composer-input").disabled = true; $("btn-send").disabled = true;
+  $("messages").innerHTML = '<p class="sysmsg">Sign in or join as a guest to see the room.</p>';
+  $("user-list").innerHTML = '<p class="note">Sign in to see who\'s here.</p>';
+  $("online-count").textContent = "0 online";
+}
+
+/* ---------- room ---------- */
+function startRoom(){
+  $("auth-drawer").classList.remove("show");
+  $("btn-signout").classList.remove("hidden");
+  $("composer-input").disabled = false; $("btn-send").disabled = false;
+  $("composer-input").placeholder = "Type a message…";
+  $("me-pill").textContent = (me.admin ? "🛡️ " : me.guest ? "👤 " : "⭐ ") + me.name + (me.guest ? " (guest)" : "");
+  if(me.admin) $("btn-admin").classList.remove("hidden");
+  draft = { avatar: me.avatar, color: me.color, size: me.size, name: me.name };
+  $("set-name").value = me.name; $("set-size").value = me.size;
+  buildPickers(); markPickers();
+  writePresence();
+  var hb = setInterval(function(){ if(me && !document.hidden) writePresence(); }, 25000);
+  unsub.push(function(){ clearInterval(hb); });
+  window.addEventListener("beforeunload", function(){ if(me) PRES.doc(me.uid).delete().catch(function(){}); });
+
+  unsub.push(META.onSnapshot(function(snap){
+    premiumUids = (snap.exists && snap.data().uids) || [];
+    if(me){ me.premium = me.admin || premiumUids.indexOf(me.uid) !== -1; buildPickers(); markPickers(); }
+    renderAdminUsers(lastPresence);
+  }));
+  unsub.push(MSG.where("type", "==", "announce").orderBy("ts", "desc").limit(1).onSnapshot(function(snap){
+    var bar = $("announce-bar");
+    if(!snap.empty){ bar.textContent = "📣 " + snap.docs[0].data().text; bar.classList.add("show"); bar.dataset.id = snap.docs[0].id; }
+    else { bar.classList.remove("show"); bar.dataset.id = ""; }
+  }));
+  listenMessages();
+  listenPresence();
+  listenBansAdmin();
+}
+function writePresence(){
+  if(!me) return;
+  PRES.doc(me.uid).set({
+    name: me.name, avatar: me.avatar, color: me.color, guest: me.guest,
+    admin: me.admin, premium: !!me.premium,
+    lastSeen: firebase.firestore.FieldValue.serverTimestamp()
+  }, { merge: true }).catch(function(){});
+}
+
+/* presence list (everyone by name — accounts and guests) */
+var lastPresence = [];
+function listenPresence(){
+  unsub.push(PRES.orderBy("lastSeen", "desc").limit(120).onSnapshot(function(snap){
+    var now = Date.now(), people = [];
+    snap.forEach(function(d){
+      var p = d.data(); p.uid = d.id;
+      var t = p.lastSeen && p.lastSeen.toMillis ? p.lastSeen.toMillis() : 0;
+      if(now - t < 80000) people.push(p);
+    });
+    lastPresence = people;
+    $("online-count").textContent = people.length + " online";
+    var ul = $("user-list"); ul.innerHTML = "";
+    people.sort(function(a, b){ return (b.admin - a.admin) || a.name.localeCompare(b.name); });
+    people.forEach(function(p){ ul.appendChild(userRow(p, false)); });
+    renderAdminUsers(people);
+  }));
+}
+function userRow(p, withActions){
+  var row = document.createElement("div"); row.className = "user-row";
+  var av = document.createElement("span"); av.className = "avatar" + (p.admin ? " admin" : p.premium ? " premium" : ""); av.textContent = p.avatar || "😀";
+  var nm = document.createElement("span"); nm.className = "u-name" + (p.admin ? " admin" : ""); nm.textContent = p.name;
+  row.appendChild(av); row.appendChild(nm);
+  if(p.admin){ var b1 = document.createElement("span"); b1.className = "badge admin"; b1.textContent = "ADMIN"; row.appendChild(b1); }
+  else if(p.premium){ var b2 = document.createElement("span"); b2.className = "badge premium"; b2.textContent = "PREMIUM"; row.appendChild(b2); }
+  if(p.guest){ var b3 = document.createElement("span"); b3.className = "badge guest"; b3.textContent = "GUEST"; row.appendChild(b3); }
+  if(withActions && me && me.admin && p.uid !== me.uid){
+    var box = document.createElement("span"); box.className = "admin-actions";
+    box.appendChild(adminBtn(premiumUids.indexOf(p.uid) !== -1 ? "Revoke Premium" : "⭐ Premium", function(){ togglePremium(p.uid); }));
+    box.appendChild(adminBtn("Mute 10m", function(){ MUTES.doc(p.uid).set({ name: p.name, expiresAt: Date.now() + 600000, ts: firebase.firestore.FieldValue.serverTimestamp() }).then(adminOk); }));
+    box.appendChild(adminBtn("Kick", function(){ KICKS.doc(p.uid).set({ name: p.name, ts: firebase.firestore.FieldValue.serverTimestamp() }).then(adminOk); }));
+    box.appendChild(adminBtn("Ban", function(){ if(confirm("Ban " + p.name + " from the chatroom?")) BANS.doc(p.uid).set({ name: p.name, ts: firebase.firestore.FieldValue.serverTimestamp() }).then(function(){ PRES.doc(p.uid).delete(); adminOk(); }); }));
+    row.appendChild(box);
+  }
+  return row;
+}
+function adminBtn(label, fn){
+  var b = document.createElement("button"); b.type = "button"; b.className = "btn small"; b.textContent = label;
+  b.addEventListener("click", fn); return b;
+}
+function adminOk(){ $("admin-ok").textContent = "Done ✓"; setTimeout(function(){ $("admin-ok").textContent = ""; }, 2500); }
+function renderAdminUsers(people){
+  if(!me || !me.admin) return;
+  var el = $("admin-user-list"); if(!el) return;
+  el.innerHTML = "";
+  (people || []).forEach(function(p){ el.appendChild(userRow(p, true)); });
+}
+function listenBansAdmin(){
+  if(!me || !me.admin) return;
+  unsub.push(BANS.onSnapshot(function(snap){
+    var el = $("ban-list"); el.innerHTML = "";
+    if(snap.empty){ el.innerHTML = '<p class="note">Nobody is banned.</p>'; return; }
+    snap.forEach(function(d){
+      var row = document.createElement("div"); row.className = "user-row";
+      var nm = document.createElement("span"); nm.className = "u-name"; nm.textContent = d.data().name || d.id;
+      row.appendChild(nm);
+      var box = document.createElement("span"); box.className = "admin-actions";
+      box.appendChild(adminBtn("Unban", function(){ BANS.doc(d.id).delete().then(adminOk); }));
+      row.appendChild(box); el.appendChild(row);
+    });
+  }));
+}
+function togglePremium(uid){
+  var has = premiumUids.indexOf(uid) !== -1;
+  var op = has ? firebase.firestore.FieldValue.arrayRemove(uid) : firebase.firestore.FieldValue.arrayUnion(uid);
+  META.set({ uids: op }, { merge: true }).then(adminOk);
+}
+
+/* ---------- messages ---------- */
+var msgEls = {};
+function listenMessages(){
+  $("messages").innerHTML = "";
+  msgEls = {};
+  var q = MSG.orderBy("ts", "desc").limit(60);
+  unsub.push(q.onSnapshot(function(snap){
+    snap.docChanges().forEach(function(ch){
+      if(ch.type === "removed"){ var el = msgEls[ch.doc.id]; if(el){ el.remove(); delete msgEls[ch.doc.id]; } return; }
+      if(ch.type === "added"){ renderMsg(ch.doc); }
+      if(ch.type === "modified"){ var old = msgEls[ch.doc.id]; if(old) old.remove(); renderMsg(ch.doc); }
+    });
+    var box = $("messages");
+    while(box.children.length > 120) box.removeChild(box.firstChild);
+    box.scrollTop = box.scrollHeight;
+  }));
+}
+function renderMsg(doc){
+  var d = doc.data(); if(d.type === "announce") return;
+  var wrap = document.createElement("div"); wrap.className = "msg" + (me && d.uid === me.uid ? " mine" : "");
+  var av = document.createElement("span"); av.className = "avatar" + (d.role === "admin" ? " admin" : d.premium ? " premium" : ""); av.textContent = d.avatar || "😀";
+  var bubble = document.createElement("div"); bubble.className = "bubble";
+  var meta = document.createElement("div"); meta.className = "meta";
+  var nm = document.createElement("span"); nm.className = "name" + (d.role === "admin" ? " admin" : ""); nm.textContent = d.name || "Guest";
+  nm.style.color = d.role === "admin" ? "" : (d.color || "");
+  meta.appendChild(nm);
+  if(d.role === "admin"){ var ba = document.createElement("span"); ba.className = "badge admin"; ba.textContent = "ADMIN"; meta.appendChild(ba); }
+  else if(d.premium){ var bp = document.createElement("span"); bp.className = "badge premium"; bp.textContent = "PREMIUM"; meta.appendChild(bp); }
+  if(d.guest){ var bg = document.createElement("span"); bg.className = "badge guest"; bg.textContent = "GUEST"; meta.appendChild(bg); }
+  var tm = document.createElement("span"); tm.className = "time"; tm.textContent = fmtTime(d.ts); meta.appendChild(tm);
+  bubble.appendChild(meta);
+  if(d.type === "image"){
+    var cap = document.createElement("div"); cap.className = "text " + (d.size || "s-md"); cap.style.color = d.color || ""; cap.textContent = "🖼️ " + (d.text || "");
+    var img = document.createElement("img"); img.className = "chat-img"; img.alt = d.text || "AI generated picture"; img.loading = "lazy";
+    if(typeof d.img === "string" && d.img.indexOf("https://image.pollinations.ai/") === 0) img.src = d.img;
+    bubble.appendChild(cap); bubble.appendChild(img);
+  } else {
+    var tx = document.createElement("div"); tx.className = "text " + (d.size || "s-md");
+    if(d.role !== "admin") tx.style.color = d.color || "";
+    tx.textContent = d.text || "";
+    bubble.appendChild(tx);
+  }
+  if(me && me.admin){
+    var del = document.createElement("button"); del.className = "del"; del.textContent = "✕ delete";
+    del.addEventListener("click", function(){ MSG.doc(doc.id).delete(); });
+    bubble.appendChild(del);
+  }
+  wrap.appendChild(av); wrap.appendChild(bubble);
+  var box = $("messages");
+  // keep chronological order (oldest at top) regardless of arrival order
+  var t = d.ts && d.ts.toMillis ? d.ts.toMillis() : Date.now();
+  wrap.dataset.ts = t;
+  var placed = false;
+  for(var k = 0; k < box.children.length; k++){
+    if(Number(box.children[k].dataset.ts || 0) > t){ box.insertBefore(wrap, box.children[k]); placed = true; break; }
+  }
+  if(!placed) box.appendChild(wrap);
+  msgEls[doc.id] = wrap;
+}
+function composerError(m){ $("composer-err").textContent = m || ""; }
+function sendMessage(text, type, img){
+  if(!me) return;
+  var now = Date.now();
+  if(now - lastSendAt < 900){ composerError("Slow down a touch — messages are rate-limited."); return; }
+  if(text && text === lastText){ sameCount++; if(sameCount >= 2){ composerError("You already said that — no flooding."); return; } } else sameCount = 0;
+  MUTES.doc(me.uid).get().then(function(snap){
+    if(snap.exists && snap.data().expiresAt > Date.now() && !me.admin){
+      composerError("🔇 You are muted for a few minutes by the admin."); return;
+    }
+    lastSendAt = now; lastText = text;
+    MSG.add({
+      uid: me.uid, name: me.name, avatar: me.avatar, color: me.color, size: me.size,
+      guest: me.guest, premium: !!me.premium, role: me.admin ? "admin" : "user",
+      type: type || "text", text: censor(text || ""), img: img || "",
+      ts: firebase.firestore.FieldValue.serverTimestamp()
+    }).then(function(){ composerError(""); }).catch(function(e){ composerError(friendlyErr(e)); });
+  });
+}
+$("btn-send").addEventListener("click", function(){
+  var v = $("composer-input").value.trim(); if(!v) return;
+  sendMessage(v, "text", "");
+  $("composer-input").value = ""; updateCount();
+});
+$("composer-input").addEventListener("keydown", function(e){
+  if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); $("btn-send").click(); }
+});
+$("composer-input").addEventListener("input", updateCount);
+$("btn-emoji").addEventListener("click", function(){ $("emoji-panel").classList.toggle("show"); });
+$("btn-image").addEventListener("click", function(){
+  if(!me){ composerError("Sign in first."); return; }
+  if(!me.premium){ composerError("🖼️ AI pictures are a Premium perk — ask Jay in the room to unlock Premium for you."); return; }
+  $("image-row").classList.toggle("hidden");
+});
+$("btn-gen-image").addEventListener("click", function(){
+  var prompt = $("image-prompt").value.trim(); if(!prompt) return;
+  if(Date.now() - lastImageAt < 30000){ composerError("One picture every 30 seconds — give the artist a breath."); return; }
+  lastImageAt = Date.now();
+  var url = "https://image.pollinations.ai/prompt/" + encodeURIComponent(censor(prompt)) + "?width=768&height=768&seed=" + Math.floor(Math.random() * 99999) + "&nologo=true";
+  sendMessage("AI picture: " + prompt, "image", url);
+  $("image-prompt").value = ""; $("image-row").classList.add("hidden");
+});
+
+/* ---------- customize + admin wiring ---------- */
+$("btn-customize").addEventListener("click", function(){ $("custom-drawer").classList.toggle("show"); });
+$("btn-admin").addEventListener("click", function(){ $("admin-drawer").classList.toggle("show"); });
+$("set-name").addEventListener("input", function(){ draft.name = this.value; });
+$("set-size").addEventListener("change", function(){
+  if(this.value === "s-xl" && me && !me.premium){ alert("Extra-large text is a Premium perk."); this.value = draft.size; return; }
+  draft.size = this.value;
+});
+$("btn-save-profile").addEventListener("click", function(){
+  if(!me) return;
+  var name = ($("set-name").value || me.name).trim().slice(0, 24);
+  me.name = censor(name) || me.name; me.avatar = draft.avatar; me.color = draft.color; me.size = draft.size;
+  savePrefs({ name: me.name, avatar: me.avatar, color: me.color, size: me.size });
+  if(auth.currentUser && !auth.currentUser.isAnonymous) auth.currentUser.updateProfile({ displayName: me.name }).catch(function(){});
+  writePresence(); buildPickers(); markPickers();
+  $("me-pill").textContent = (me.admin ? "🛡️ " : me.guest ? "👤 " : "⭐ ") + me.name + (me.guest ? " (guest)" : "");
+  $("profile-ok").textContent = "Saved ✓ — your new look applies to your next messages.";
+  setTimeout(function(){ $("profile-ok").textContent = ""; }, 3000);
+});
+$("btn-announce").addEventListener("click", function(){
+  var t = $("announce-text").value.trim(); if(!t || !me || !me.admin) return;
+  MSG.add({ uid: me.uid, name: me.name, avatar: "📣", color: "", size: "s-md", guest: false, premium: true,
+    role: "admin", type: "announce", text: censor(t), img: "", ts: firebase.firestore.FieldValue.serverTimestamp() })
+    .then(function(){ $("announce-text").value = ""; adminOk(); });
+});
+$("btn-clear-announce").addEventListener("click", function(){
+  var id = $("announce-bar").dataset.id; if(id) MSG.doc(id).delete().then(adminOk);
+});
+$("btn-clear-chat").addEventListener("click", function(){
+  if(!confirm("Delete the last 60 messages in the room?")) return;
+  MSG.orderBy("ts", "desc").limit(60).get().then(function(snap){
+    var batch = db.batch(); snap.forEach(function(d){ batch.delete(d.ref); });
+    return batch.commit();
+  }).then(adminOk);
+});
+
+/* ---------- boot ---------- */
+loadDraft();
+buildPickers();
+onSignedOut();
+</script>
+</body>
+</html>

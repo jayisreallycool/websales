@@ -309,6 +309,7 @@
       <a href="#how">How it works</a>
       <a href="#book">Book a call</a>
       <a href="#about">About</a>
+      <a href="chat.html">Live Chat</a>
       <a href="https://www.jaysmoneyguides.com">JaysMoneyGuides</a>
       <a class="btn small" href="#book">Start a project</a>
     </nav>
@@ -701,6 +702,22 @@
     </div>
   </section>
 
+  <!-- COMMUNITY CHAT -->
+  <section id="chat">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>💬 The community chatroom is open</h2>
+        <p>Ask me about websites, packages and getting your business online — live. Jump in as a guest in seconds, or make a free account to keep your name, avatar and style. Premium members get AI picture generation in the room.</p>
+      </div>
+      <div class="card reveal" style="max-width:44rem;margin:0 auto">
+        <div id="chat-preview" style="display:flex;flex-direction:column;gap:8px;min-height:60px">
+          <p style="color:#7c8aa5;font-weight:600;margin:0">Loading the latest messages…</p>
+        </div>
+        <p style="margin:18px 0 0"><a class="btn navy" href="chat.html">Enter the chatroom</a></p>
+      </div>
+    </div>
+  </section>
+
   <!-- WEEKLY TIP SIGNUP -->
   <section id="tips" style="padding-top:0">
     <div class="wrap">
@@ -913,6 +930,43 @@
         subMsg.innerHTML = 'That didn\'t go through — you can also sign up at <a href="https://www.jaysmoneyguides.com">JaysMoneyGuides.com</a>.';
       });
     });
+  }
+})();
+</script>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+(function(){
+  var box = document.getElementById("chat-preview");
+  if(!box || !window.firebase || !window.WS_FIREBASE_CONFIG) return;
+  try {
+    var app = firebase.apps.length ? firebase.app() : firebase.initializeApp(window.WS_FIREBASE_CONFIG);
+    var db = firebase.firestore(app);
+    db.collection("ws_chat_messages").orderBy("ts", "desc").limit(5).onSnapshot(function(snap){
+      if(snap.empty){ box.innerHTML = '<p style="color:#7c8aa5;font-weight:600;margin:0">The room is quiet right now — be the first to say hello.</p>'; return; }
+      box.innerHTML = "";
+      var docs = [];
+      snap.forEach(function(d){ docs.push(d.data()); });
+      docs.reverse().forEach(function(m){
+        if(m.type === "announce") return;
+        var row = document.createElement("p");
+        row.style.margin = "0"; row.style.lineHeight = "1.45";
+        var nm = document.createElement("b");
+        nm.textContent = (m.avatar || "😀") + " " + (m.name || "Guest") + ": ";
+        if(m.role === "admin") nm.style.color = "#dc2626"; else if(m.color) nm.style.color = m.color;
+        var tx = document.createElement("span");
+        tx.textContent = m.type === "image" ? "🖼️ shared an AI picture" : (m.text || "");
+        row.appendChild(nm); row.appendChild(tx);
+        box.appendChild(row);
+      });
+      if(!box.children.length) box.innerHTML = '<p style="color:#7c8aa5;font-weight:600;margin:0">The room is quiet right now — be the first to say hello.</p>';
+    }, function(){
+      box.innerHTML = '<p style="color:#7c8aa5;font-weight:600;margin:0">Open the chatroom to see the conversation.</p>';
+    });
+  } catch(e) {
+    box.innerHTML = '<p style="color:#7c8aa5;font-weight:600;margin:0">Open the chatroom to see the conversation.</p>';
   }
 })();
 </script>

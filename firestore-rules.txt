@@ -1,0 +1,57 @@
+WebSales Chatroom — Firestore security rules
+=============================================
+If the chatroom says sign-in methods are off or messages won't send, the
+Firebase project needs these rules (one-time, 2 minutes):
+
+1. Go to https://console.firebase.google.com/project/jaysmoneyguides/firestore/rules
+2. Replace everything in the editor with the rules below.
+3. Click Publish.
+Also enable sign-in methods (one-time):
+4. https://console.firebase.google.com/project/jaysmoneyguides/authentication/providers
+5. Turn ON "Anonymous" and "Email/Password".
+
+----- RULES -----
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null && request.auth.token.email in
+        ['jaysmoneyguides@zohomail.com', 'jayisreallycool@gmail.com'];
+    }
+    function signedIn() { return request.auth != null; }
+    function notBanned() {
+      return !exists(/databases/$(database)/documents/ws_chat_bans/$(request.auth.uid));
+    }
+    match /ws_chat_messages/{id} {
+      allow read: if true;
+      allow create: if signedIn() && notBanned()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.text is string && request.resource.data.text.size() <= 600
+        && request.resource.data.type in ['text', 'image', 'announce']
+        && (request.resource.data.type != 'announce' || isAdmin())
+        && (request.resource.data.role != 'admin' || isAdmin());
+      allow update: if false;
+      allow delete: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+    }
+    match /ws_chat_presence/{uid} {
+      allow read: if true;
+      allow write: if isAdmin() || (signedIn() && request.auth.uid == uid);
+    }
+    match /ws_chat_bans/{uid} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+    match /ws_chat_mutes/{uid} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+    match /ws_chat_kicks/{uid} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+    match /ws_chat_meta/{doc} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+  }
+}
